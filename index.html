@@ -906,6 +906,7 @@ BS.categories = [
 ];
 
 BS.collections = [
+  { id: 'monogram', label: 'Monogram', blurb: 'El monograma BS en pecho y espalda.', image: 'img/p-bs-monogram-negra.webp' },
   { id: 'bs-oval', label: 'BS Oval', blurb: 'El isologo BS cromado, edición World Wide 003.', image: 'img/p-bs-negra-plata.webp' },
   { id: 'worldwide', label: 'Worldwide', blurb: 'Logotipo BSHOUT, EST. 2026. Base de la marca.', image: 'img/p-baby-worldwide.webp' },
   { id: 'secret-society', label: 'Secret Society', blurb: 'Iconografía clásica, estética underground.', image: 'img/p-ss-negra.webp' }
@@ -917,6 +918,17 @@ BS.drops = [
 ];
 
 BS.products = [
+  /* ===== Alta del 2026-12-01 ===== */
+  {
+    id: 'bs-monogram-negra', name: 'BS Monogram Tee Negra', category: 'remeras', collection: 'monogram',
+    price: 25000, compareAt: null, color: 'Negro / Blanco',
+    images: ['img/p-bs-monogram-negra.webp', 'img/p-bs-monogram-negra-espalda.webp'],
+    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    isNew: true, drop: '003', bestSeller: false,
+    description: 'Remera negra con el monograma BS en blanco en el centro del pecho y en versión chica en la espalda, debajo del cuello.',
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+  },
+
   /* ===== DROP 003 — altas del 2026-11-20 (precio remeras $25.000, por pedido) ===== */
   {
     id: 'ww-negra-rosa', name: 'Worldwide Tee Negra Rosa', category: 'remeras', collection: 'worldwide',
