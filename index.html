@@ -273,6 +273,14 @@ html.is-home main { padding-top: 0; }
 .card__body { display: flex; flex-direction: column; gap: 7px; padding-top: 16px; }
 .card__row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
 .card__name { font-size: 13.5px; font-weight: 800; font-stretch: 100%; letter-spacing: .01em; line-height: 1.2; font-style: normal; }
+.card__quick--link { grid-template-columns: 1fr; }
+.card__quick a { height: 50px; display: grid; place-items: center; background: rgba(241,240,236,.96); color: #0a0a0a; font: 500 12px var(--font-mono); letter-spacing: .14em; transition: background .2s, color .2s; }
+.card__quick a:hover, .card__quick a:focus-visible { background: #0a0a0a; color: var(--ink); }
+.card__color--multi { display: flex; align-items: center; gap: 8px; }
+.card__dots { display: inline-flex; gap: 4px; }
+.card__dots i, .cline__color i { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1px var(--line-2); }
+.cline__color { display: flex; align-items: center; gap: 8px; }
+.cline__color i { flex: none; }
 .card__color { font: 500 10.5px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 .price { display: inline-flex; gap: 8px; align-items: baseline; font: 500 13px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .price__was { color: var(--mute); }
@@ -382,6 +390,44 @@ html.is-home main { padding-top: 0; }
   .pdp__shot { flex: none; width: 100%; }
   .pdp__counter { display: none; }
 }
+/* Selector de color: debajo de la foto en celular, columna al costado en escritorio. */
+.pdp__stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.pdp__media { min-width: 0; }
+.pdp__gallery.is-swapping img { animation: swap .45s var(--ease); }
+@keyframes swap { from { opacity: .15; } to { opacity: 1; } }
+.swatches { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px; }
+.swatches__title { flex: 0 0 100%; margin: 0; }
+.swatches__group { display: flex; flex-direction: column; gap: 4px; }
+.swatches__garment { font: 500 9.5px var(--font-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.swatches__row { display: flex; flex-wrap: wrap; gap: 4px; }
+.swatch { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid transparent; background: none; cursor: pointer; transition: border-color .25s, transform .25s var(--ease); }
+.swatch span { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.swatch:hover { border-color: var(--line-2); }
+.swatch[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.swatches__name { flex: 0 0 100%; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font: 500 11px var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+.swatches__name span { color: var(--mute); }
+@media (min-width: 960px) {
+  .pdp__stage { grid-template-columns: minmax(0, 1fr) 96px; gap: 18px; align-items: start; }
+  .swatches { position: sticky; top: calc(var(--hdr) + 16px); flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 16px; text-align: center; }
+  .swatches__title, .swatches__name { flex: none; }
+  .swatches__group { align-items: center; }
+  .swatches__row { flex-direction: column; gap: 8px; }
+  .swatches__name { flex-direction: column; align-items: center; line-height: 1.5; }
+}
+/* Celular: foto algo más chica y selector compacto, para que los colores se vean al abrir la ficha. */
+@media (max-width: 959px) {
+  .pdp__stage { position: relative; gap: 8px; }
+  .pdp__shot { flex-basis: 76%; }
+  .pdp__media { position: relative; }
+  .pdp__counter { position: absolute; left: 8px; top: 8px; z-index: 4; margin: 0; padding: 4px 8px; background: rgba(7,7,7,.82); }
+  .swatches { align-items: center; gap: 2px 12px; }
+  .swatches__title, .swatches__name { flex: 0 0 auto; }
+  .swatches__name { order: 1; flex: 1 1 0; }
+  .swatches::after { content: ""; order: 1; flex: 0 0 100%; }
+  .swatches__group { order: 2; flex-direction: row; align-items: center; gap: 4px; }
+  .swatches__row { gap: 0; }
+}
+.buybar__variant { font: 500 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
 .pdp__info { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 @media (min-width: 960px) { .pdp__info { position: sticky; top: calc(var(--hdr) + 16px); } }
 .pdp__info .badges { position: static; flex-direction: row; }
@@ -578,6 +624,7 @@ dialog.dlg--promo[open] { animation: dropIn .4s var(--ease-out); }
   transition: opacity .7s var(--ease), transform .7s var(--ease), border-color .3s var(--ease), bottom .5s var(--ease-out);
 }
 @media (max-width: 959px) { html.has-bar .snd { bottom: calc(14px + 76px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 959px) { html:has(.pdp) .snd { top: calc(var(--hdr) + 52px); bottom: auto; left: auto; right: max(var(--gut), env(safe-area-inset-right, 0px)); } }
 @media (min-width: 760px) {
   .snd { left: auto; right: max(var(--gut), env(safe-area-inset-right, 0px)); }
 }
@@ -917,187 +964,225 @@ BS.drops = [
   { id: '001', label: 'DROP 001', blurb: 'El primer drop de BLACKSHOUT: logotipo Black Shout Studios, ©2026 Based in ARG.' }
 ];
 
+/* Un producto por DISEÑO. Cada color es una variante dentro de "variants".
+ * Precios: baby tees $20.000, remeras $25.000. Todo se hace POR PEDIDO:
+ * el stock 99 por talle significa "sin límite".
+ *
+ * Para sumar un color, agregá un objeto a "variants" del diseño:
+ *   { id: 'mostaza',                    // único dentro del producto, sin espacios
+ *     sku: 'bs-logued-mostaza',         // único en toda la tienda (link y base de datos)
+ *     garment: 'Negra', print: 'Mostaza', color: 'Negro / Mostaza',
+ *     swatch: ['#D4A017'],              // uno o dos colores para el círculo
+ *     images: ['img/p-bs-logued-mostaza.webp'],   // [] = todavía no se publica
+ *     stock: { S: 99, M: 99, L: 99, XL: 99 },
+ *     description: '...' }
+ * La primera variante de la lista es la que se muestra por defecto.
+ */
 BS.products = [
-  /* ===== Alta del 2026-12-01 ===== */
   {
     id: 'bs-logued', name: 'BS LOGUED', category: 'remeras', collection: 'monogram',
-    price: 25000, compareAt: null, color: 'Negro / Blanco',
-    images: ['img/p-bs-logued.webp', 'img/p-bs-logued-espalda.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    price: 25000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera negra con el monograma BS en blanco en el centro del pecho y en versión chica en la espalda, debajo del cuello.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-
-  /* ===== DROP 003 — altas del 2026-11-20 (precio remeras $25.000, por pedido) ===== */
-  {
-    id: 'ww-negra-rosa', name: 'Worldwide Tee Negra Rosa', category: 'remeras', collection: 'worldwide',
-    price: 25000, compareAt: null, color: 'Negro / Rosa',
-    images: ['img/p-ww-negra-rosa.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera negra con la leyenda The WorldWide en rosa sobre el pecho y el logotipo BSHOUT con contorno rosa sobre el costado.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'blanco', sku: 'bs-logued', garment: 'Negra', print: 'Blanco', color: 'Negro / Blanco',
+        swatch: ['#f4f4f2'],
+        images: ['img/p-bs-logued.webp', 'img/p-bs-logued-espalda.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con el monograma BS en blanco en el centro del pecho y en versión chica en la espalda, debajo del cuello.'
+      }
+    ]
   },
   {
-    id: 'ww-negra-bordo', name: 'Worldwide Tee Negra Bordó', category: 'remeras', collection: 'worldwide',
-    price: 25000, compareAt: null, color: 'Negro / Bordó',
-    images: ['img/p-ww-negra-bordo.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    id: 'worldwide', name: 'Worldwide Tee', category: 'remeras', collection: 'worldwide',
+    price: 25000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera negra con la leyenda The WorldWide en bordó sobre el pecho y el logotipo BSHOUT con contorno bordó sobre el costado.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'rosa', sku: 'ww-negra-rosa', garment: 'Negra', print: 'Rosa', color: 'Negro / Rosa',
+        swatch: ['#cc6f90'],
+        images: ['img/p-ww-negra-rosa.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con la leyenda The WorldWide en rosa sobre el pecho y el logotipo BSHOUT con contorno rosa sobre el costado.'
+      },
+      {
+        id: 'bordo', sku: 'ww-negra-bordo', garment: 'Negra', print: 'Bordó', color: 'Negro / Bordó',
+        swatch: ['#74121d'],
+        images: ['img/p-ww-negra-bordo.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con la leyenda The WorldWide en bordó sobre el pecho y el logotipo BSHOUT con contorno bordó sobre el costado.'
+      }
+    ]
   },
   {
-    id: 'bs-crema-celeste-grande', name: 'BS Oval Tee Crema Celeste Grande', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Crema / Celeste',
-    images: ['img/p-bs-crema-celeste-grande.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    id: 'bs-oval', name: 'BS Oval Tee', category: 'remeras', collection: 'bs-oval',
+    price: 25000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el isologo BS Oval en celeste y violeta, estampa grande, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'negra-plata', sku: 'bs-negra-plata', garment: 'Negra', print: 'Plata', color: 'Negro / Plata',
+        swatch: ['#ececee', '#76787f'],
+        images: ['img/p-bs-negra-plata.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con el isologo BS Oval grande cromado en plata, con la leyenda BLACKSHOUT.'
+      },
+      {
+        id: 'negra-lima', sku: 'bs-negra-lima', garment: 'Negra', print: 'Lima y rojo', color: 'Negro / Lima y rojo',
+        swatch: ['#d6e23c', '#cf2b33'],
+        images: ['img/p-bs-negra-lima.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con el isologo BS Oval grande en lima y rojo, con la leyenda BLACKSHOUT.'
+      },
+      {
+        id: 'crema-plata', sku: 'bs-crema-plata', garment: 'Crema', print: 'Plata', color: 'Crema / Plata',
+        swatch: ['#ececee', '#76787f'],
+        images: ['img/p-bs-crema-plata.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el isologo BS Oval grande cromado en plata, con la leyenda BLACKSHOUT.'
+      },
+      {
+        id: 'crema-lima', sku: 'bs-crema-lima', garment: 'Crema', print: 'Lima y rojo', color: 'Crema / Lima y rojo',
+        swatch: ['#d6e23c', '#cf2b33'],
+        images: ['img/p-bs-crema-lima.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el isologo BS Oval grande en lima y rojo, con la leyenda BLACKSHOUT.'
+      },
+      {
+        id: 'crema-celeste', sku: 'bs-crema-celeste-grande', garment: 'Crema', print: 'Celeste', color: 'Crema / Celeste',
+        swatch: ['#4ab8e2', '#33246f'],
+        images: ['img/p-bs-crema-celeste-grande.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el isologo BS Oval en celeste y violeta, estampa grande, con la leyenda BLACKSHOUT.'
+      }
+    ]
   },
   {
-    id: 'bs-crema-celeste-chica', name: 'BS Oval Tee Crema Celeste Chica', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Crema / Celeste',
-    images: ['img/p-bs-crema-celeste-chica.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    id: 'bs-oval-chica', name: 'BS Oval Tee Chica', category: 'remeras', collection: 'bs-oval',
+    price: 25000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el isologo BS Oval en celeste y violeta, estampa chica, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'celeste', sku: 'bs-crema-celeste-chica', garment: 'Crema', print: 'Celeste', color: 'Crema / Celeste',
+        swatch: ['#4ab8e2', '#33246f'],
+        images: ['img/p-bs-crema-celeste-chica.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el isologo BS Oval en celeste y violeta, estampa chica, con la leyenda BLACKSHOUT.'
+      },
+      {
+        id: 'plata', sku: 'bs-crema-plata-chica', garment: 'Crema', print: 'Plata', color: 'Crema / Plata',
+        swatch: ['#ececee', '#76787f'],
+        images: ['img/p-bs-crema-plata-chica.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el isologo BS Oval en cromado en plata, estampa chica, con la leyenda BLACKSHOUT.'
+      },
+      {
+        id: 'lima', sku: 'bs-crema-lima-chica', garment: 'Crema', print: 'Lima y rojo', color: 'Crema / Lima y rojo',
+        swatch: ['#d6e23c', '#cf2b33'],
+        images: ['img/p-bs-crema-lima-chica.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el isologo BS Oval en lima y rojo, estampa chica, con la leyenda BLACKSHOUT.'
+      }
+    ]
   },
-  {
-    id: 'bs-crema-plata-chica', name: 'BS Oval Tee Crema Plata Chica', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Crema / Plata',
-    images: ['img/p-bs-crema-plata-chica.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el isologo BS Oval en cromado en plata, estampa chica, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'bs-crema-lima-chica', name: 'BS Oval Tee Crema Lima Chica', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Crema / Lima y rojo',
-    images: ['img/p-bs-crema-lima-chica.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el isologo BS Oval en lima y rojo, estampa chica, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-
-  /* ===== Altas del 2026-11-07 =====
-   * Precios: baby tees $20.000, remeras $25.000, Chaleco $27.000.
-   * Todo se hace POR PEDIDO: el stock 99 por talle significa "sin límite";
-   * al finalizar la compra se abre WhatsApp para coordinar con el cliente. */
   {
     id: 'baby-roja-worldwide', name: 'Baby Tee BSHOUT Negra', category: 'remeras', collection: 'worldwide',
-    price: 20000, compareAt: null, color: 'Negro / Rojo',
-    images: ['img/p-baby-worldwide.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    price: 20000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Baby tee negra, calce ajustado, con el logotipo BSHOUT en rojo y la leyenda World Wide en el pecho.',
-    specs: { fit: 'Baby tee (ajustada)', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'Baby tee (ajustada)', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'rojo', sku: 'baby-roja-worldwide', garment: 'Negra', print: 'Rojo', color: 'Negro / Rojo',
+        swatch: ['#e3252b'],
+        images: ['img/p-baby-worldwide.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Baby tee negra, calce ajustado, con el logotipo BSHOUT en rojo y la leyenda World Wide en el pecho.'
+      }
+    ]
   },
   {
-    id: 'baby-bs-plata', name: 'Baby Tee BS Oval Plata', category: 'remeras', collection: 'bs-oval',
-    price: 20000, compareAt: null, color: 'Negro / Plata',
-    images: ['img/p-baby-bs-plata.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    id: 'baby-bs-oval', name: 'Baby Tee BS Oval', category: 'remeras', collection: 'bs-oval',
+    price: 20000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Baby tee negra, calce ajustado, con el isologo BS Oval cromado en plata sobre el pecho.',
-    specs: { fit: 'Baby tee (ajustada)', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'baby-bs-lima', name: 'Baby Tee BS Oval Lima', category: 'remeras', collection: 'bs-oval',
-    price: 20000, compareAt: null, color: 'Negro / Lima y rojo',
-    images: ['img/p-baby-bs-lima.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Baby tee negra, calce ajustado, con el isologo BS Oval en lima y rojo sobre el pecho.',
-    specs: { fit: 'Baby tee (ajustada)', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'bs-negra-lima', name: 'BS Oval Tee Negra Lima', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Negro / Lima y rojo',
-    images: ['img/p-bs-negra-lima.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera negra con el isologo BS Oval grande en lima y rojo, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'bs-negra-plata', name: 'BS Oval Tee Negra Plata', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Negro / Plata',
-    images: ['img/p-bs-negra-plata.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera negra con el isologo BS Oval grande cromado en plata, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'bs-crema-plata', name: 'BS Oval Tee Crema Plata', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Crema / Plata',
-    images: ['img/p-bs-crema-plata.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el isologo BS Oval grande cromado en plata, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'bs-crema-lima', name: 'BS Oval Tee Crema Lima', category: 'remeras', collection: 'bs-oval',
-    price: 25000, compareAt: null, color: 'Crema / Lima y rojo',
-    images: ['img/p-bs-crema-lima.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el isologo BS Oval grande en lima y rojo, con la leyenda BLACKSHOUT.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'Baby tee (ajustada)', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'plata', sku: 'baby-bs-plata', garment: 'Negra', print: 'Plata', color: 'Negro / Plata',
+        swatch: ['#ececee', '#76787f'],
+        images: ['img/p-baby-bs-plata.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Baby tee negra, calce ajustado, con el isologo BS Oval cromado en plata sobre el pecho.'
+      },
+      {
+        id: 'lima', sku: 'baby-bs-lima', garment: 'Negra', print: 'Lima y rojo', color: 'Negro / Lima y rojo',
+        swatch: ['#d6e23c', '#cf2b33'],
+        images: ['img/p-baby-bs-lima.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Baby tee negra, calce ajustado, con el isologo BS Oval en lima y rojo sobre el pecho.'
+      }
+    ]
   },
   {
     id: 'bshout-crema-rosa', name: 'BSHOUT Tee Crema Rosa', category: 'remeras', collection: 'worldwide',
-    price: 25000, compareAt: null, color: 'Crema / Rosa',
-    images: ['img/p-bshout-crema-rosa.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    price: 25000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con el logotipo BSHOUT en blanco con contorno rosa en semitono, sobre el pecho.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF en semitono', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF en semitono', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'rosa', sku: 'bshout-crema-rosa', garment: 'Crema', print: 'Rosa', color: 'Crema / Rosa',
+        swatch: ['#f2bcd2'],
+        images: ['img/p-bshout-crema-rosa.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con el logotipo BSHOUT en blanco con contorno rosa en semitono, sobre el pecho.'
+      }
+    ]
   },
   {
-    id: 'ss-negra-azul', name: 'Secret Society Company Tee Negra', category: 'remeras', collection: 'secret-society',
-    price: 25000, compareAt: null, color: 'Negro / Celeste',
-    images: ['img/p-ss-negra.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    id: 'secret-society', name: 'Secret Society Company Tee', category: 'remeras', collection: 'secret-society',
+    price: 25000, compareAt: null,
     isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera negra con la leyenda The Company / Secret Society en celeste sobre el pecho y el logotipo BSHOUT en semitono sobre el costado.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'negra-celeste', sku: 'ss-negra-azul', garment: 'Negra', print: 'Celeste', color: 'Negro / Celeste',
+        swatch: ['#a9bfe6'],
+        images: ['img/p-ss-negra.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con la leyenda The Company / Secret Society en celeste sobre el pecho y el logotipo BSHOUT en semitono sobre el costado.'
+      },
+      {
+        id: 'crema-rosa', sku: 'ss-crema-rosa', garment: 'Crema', print: 'Rosa', color: 'Crema / Rosa',
+        swatch: ['#f2bcd2'],
+        images: ['img/p-ss-crema-rosa.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera crema con la leyenda The Company / Secret Society en rosa sobre el pecho y el logotipo BSHOUT en semitono sobre el costado.'
+      }
+    ]
   },
   {
-    id: 'ss-crema-rosa', name: 'Secret Society Company Tee Crema', category: 'remeras', collection: 'secret-society',
-    price: 25000, compareAt: null, color: 'Crema / Rosa',
-    images: ['img/p-ss-crema-rosa.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: true, drop: '003', bestSeller: false,
-    description: 'Remera crema con la leyenda The Company / Secret Society en rosa sobre el pecho y el logotipo BSHOUT en semitono sobre el costado.',
-    specs: { fit: 'REMERA OVERSIZE', estampa: 'DTF', composicion: 'Algodón 20.1 (Pesado)' }
-  },
-
-  /* ===== DROP 001 — primer drop (logotipo Black Shout Studios) ===== */
-  {
-    id: 'studios-blanca', name: 'Black Shout Studios Tee Blanca', category: 'remeras', collection: 'worldwide',
-    price: 25000, compareAt: null, color: 'Blanco / Azul',
-    images: ['img/p-studios-blanca.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
+    id: 'studios', name: 'Black Shout Studios Tee', category: 'remeras', collection: 'worldwide',
+    price: 25000, compareAt: null,
     isNew: false, drop: '001', bestSeller: false,
-    description: 'Remera blanca con el logotipo Black Shout Studios en azul sobre el pecho y la leyenda ©2026 Based in ARG. Primer drop.',
-    specs: { fit: 'REMERA BOXY FIT', estampa: null, composicion: 'Algodón 20.1 (Pesado)' }
-  },
-  {
-    id: 'studios-negra', name: 'Black Shout Studios Tee Negra', category: 'remeras', collection: 'worldwide',
-    price: 25000, compareAt: null, color: 'Negro / Blanco',
-    images: ['img/p-studios-negra.webp'],
-    stock: { S: 99, M: 99, L: 99, XL: 99 },
-    isNew: false, drop: '001', bestSeller: false,
-    description: 'Remera negra con el logotipo Black Shout Studios en blanco sobre el pecho y la leyenda ©2026 Based in ARG. Primer drop.',
-    specs: { fit: 'REMERA BOXY FIT', estampa: null, composicion: 'Algodón 20.1 (Pesado)' }
+    specs: { fit: 'REMERA BOXY FIT', estampa: null, composicion: 'Algodón 20.1 (Pesado)' },
+    variants: [
+      {
+        id: 'negra-blanco', sku: 'studios-negra', garment: 'Negra', print: 'Blanco', color: 'Negro / Blanco',
+        swatch: ['#f4f4f2'],
+        images: ['img/p-studios-negra.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera negra con el logotipo Black Shout Studios en blanco sobre el pecho y la leyenda ©2026 Based in ARG. Primer drop.'
+      },
+      {
+        id: 'blanca-azul', sku: 'studios-blanca', garment: 'Blanca', print: 'Azul', color: 'Blanco / Azul',
+        swatch: ['#1f2a9a'],
+        images: ['img/p-studios-blanca.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Remera blanca con el logotipo Black Shout Studios en azul sobre el pecho y la leyenda ©2026 Based in ARG. Primer drop.'
+      }
+    ]
   }
 ];
 
@@ -1168,16 +1253,41 @@ BS.shippingNote = '';
   BS.money = function (n) { return nf.format(n); };
 
   /* ---------- Catálogo ---------- */
-  var byId = {}, bySlug = {};
-  BS.products.forEach(function (p) { byId[p.id] = p; bySlug[p.id] = p; });
+  /* Cada producto es un diseño con variantes de color. Una variante sin fotos
+   * queda guardada en el catálogo pero no se publica hasta cargarle "images". */
+  BS.products = BS.products.filter(function (p) {
+    p.variants = (p.variants || []).filter(function (v) { return v.images && v.images.length; });
+    return p.variants.length > 0;
+  });
+  var byId = {}, bySku = {};
+  BS.products.forEach(function (p) {
+    byId[p.id] = p;
+    p.images = p.variants[0].images;   // foto principal = primera variante
+    p.variants.forEach(function (v) { bySku[v.sku] = { product: p, variant: v }; });
+  });
+
+  function words(q) { q = norm(q); return q ? q.split(/\s+/) : []; }
 
   BS.catalog = {
     get: function (id) { return byId[id] || null; },
+    variant: function (p, vid) {
+      return (p && p.variants.filter(function (v) { return v.id === vid; })[0]) || null;
+    },
+    /* Acepta el id del diseño o el sku de una variante (incluye los links de la tienda anterior). */
+    resolve: function (key) {
+      if (Object.prototype.hasOwnProperty.call(bySku, key)) return bySku[key];
+      if (Object.prototype.hasOwnProperty.call(byId, key)) return { product: byId[key], variant: byId[key].variants[0] };
+      return null;
+    },
     all: function () { return BS.products.slice(); },
     totalStock: function (p) {
-      return BS.sizes.reduce(function (t, s) { return t + (p.stock[s] || 0); }, 0);
+      return BS.sizes.reduce(function (t, s) { return t + BS.catalog.sizeStock(p, s); }, 0);
     },
-    sizeStock: function (p, size) { return p.stock[size] || 0; },
+    /* Con variante: stock de ese color. Sin variante: suma de todos los colores. */
+    sizeStock: function (p, size, v) {
+      if (v) return v.stock[size] || 0;
+      return p.variants.reduce(function (t, x) { return t + (x.stock[size] || 0); }, 0);
+    },
     soldOut: function (p) { return BS.catalog.totalStock(p) === 0; },
     lastUnits: function (p) {
       var t = BS.catalog.totalStock(p);
@@ -1188,13 +1298,24 @@ BS.shippingNote = '';
       return Math.round((1 - p.price / p.compareAt) * 100);
     },
     search: function (q) {
-      q = norm(q);
-      if (!q) return [];
-      var parts = q.split(/\s+/);
+      var parts = words(q);
+      if (!parts.length) return [];
       return BS.products.filter(function (p) {
-        var hay = norm([p.name, p.category, p.collection, p.color, p.description].join(' '));
+        var hay = norm([p.name, p.category, p.collection].concat(p.variants.map(function (v) {
+          return v.color + ' ' + v.garment + ' ' + v.print + ' ' + v.description;
+        })).join(' '));
         return parts.every(function (w) { return hay.indexOf(w) !== -1; });
       });
+    },
+    /* Variante cuyo color coincide mejor con la búsqueda (null si no nombra ningún color). */
+    matchVariant: function (p, q) {
+      var parts = words(q), best = null, top = 0;
+      p.variants.forEach(function (v) {
+        var hay = norm(v.color + ' ' + v.garment + ' ' + v.print);
+        var n = parts.filter(function (w) { return hay.indexOf(w) !== -1; }).length;
+        if (n > top) { top = n; best = v; }
+      });
+      return best;
     },
     query: function (opts) {
       opts = opts || {};
@@ -1236,36 +1357,48 @@ BS.shippingNote = '';
   var lines = [];
   var listeners = [];
 
+  /* Cada línea es una variante: diseño + color + talle. Las líneas guardadas con la
+   * tienda anterior (un id por color) se convierten solas a la variante que corresponde. */
   function load() {
     try {
       var raw = window.localStorage.getItem(KEY);
       var parsed = raw ? JSON.parse(raw) : [];
-      if (Array.isArray(parsed)) {
-        lines = parsed.filter(function (l) {
-          var p = byId[l.id];
-          return p && BS.sizes.indexOf(l.size) !== -1 && l.qty > 0;
-        }).map(function (l) {
-          var max = byId[l.id].stock[l.size] || 0;
-          return { id: l.id, size: l.size, qty: Math.min(l.qty, max) };
-        }).filter(function (l) { return l.qty > 0; });
-      }
+      lines = [];
+      if (!Array.isArray(parsed)) return;
+      parsed.forEach(function (l) {
+        if (!l || BS.sizes.indexOf(l.size) === -1 || !(l.qty > 0)) return;
+        var r;
+        if (l.variant) {
+          var p = BS.catalog.get(l.id), v = BS.catalog.variant(p, l.variant);
+          r = v ? { product: p, variant: v } : null;
+        } else r = BS.catalog.resolve(l.id);
+        if (!r) return;
+        var line = find(r.product.id, r.variant.id, l.size);
+        var qty = Math.min((line ? line.qty : 0) + l.qty, r.variant.stock[l.size] || 0);
+        if (qty <= 0) return;
+        if (line) line.qty = qty; else lines.push(newLine(r.product, r.variant, l.size, qty));
+      });
     } catch (e) { lines = []; }
+  }
+  function newLine(p, v, size, qty) {
+    return { id: p.id, variant: v.id, color: v.print, size: size, qty: qty, price: p.price };
   }
   function save() {
     try { window.localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) { /* sin persistencia */ }
   }
   function emit() { save(); listeners.forEach(function (fn) { fn(); }); }
-  function find(id, size) {
-    for (var i = 0; i < lines.length; i++) if (lines[i].id === id && lines[i].size === size) return lines[i];
+  function find(id, vid, size) {
+    for (var i = 0; i < lines.length; i++) if (lines[i].id === id && lines[i].variant === vid && lines[i].size === size) return lines[i];
     return null;
   }
+  function variantOf(l) { return BS.catalog.variant(byId[l.id], l.variant); }
 
   BS.cart = {
     subscribe: function (fn) { listeners.push(fn); },
     lines: function () {
       return lines.map(function (l) {
-        var p = byId[l.id];
-        return { id: l.id, size: l.size, qty: l.qty, product: p, unit: p.price, total: p.price * l.qty, max: p.stock[l.size] || 0 };
+        var p = byId[l.id], v = variantOf(l);
+        return { id: l.id, variantId: l.variant, variant: v, size: l.size, qty: l.qty, product: p, unit: p.price, total: p.price * l.qty, max: v.stock[l.size] || 0 };
       });
     },
     count: function () { return lines.reduce(function (t, l) { return t + l.qty; }, 0); },
@@ -1276,31 +1409,31 @@ BS.shippingNote = '';
         return t + (p.compareAt && p.compareAt > p.price ? (p.compareAt - p.price) * l.qty : 0);
       }, 0);
     },
-    add: function (id, size, qty) {
-      var p = byId[id]; qty = qty || 1;
-      if (!p) return { ok: false, msg: 'Producto no encontrado.' };
+    add: function (id, vid, size, qty) {
+      var p = byId[id], v = BS.catalog.variant(p, vid); qty = qty || 1;
+      if (!p || !v) return { ok: false, msg: 'Producto no encontrado.' };
       if (BS.sizes.indexOf(size) === -1) return { ok: false, msg: 'Elegí un talle.' };
-      var stock = p.stock[size] || 0;
+      var stock = v.stock[size] || 0;
       if (stock === 0) return { ok: false, msg: 'Ese talle está agotado.' };
-      var line = find(id, size), have = line ? line.qty : 0;
+      var line = find(id, vid, size), have = line ? line.qty : 0;
       if (have + qty > stock) {
         var left = stock - have;
         return { ok: false, msg: left > 0 ? 'Solo quedan ' + left + ' más en talle ' + size + '.' : 'Ya tenés todo el stock de este talle en el carrito.' };
       }
-      if (line) line.qty += qty; else lines.push({ id: id, size: size, qty: qty });
+      if (line) line.qty += qty; else lines.push(newLine(p, v, size, qty));
       emit();
       return { ok: true, msg: 'Agregado al carrito.' };
     },
-    setQty: function (id, size, qty) {
-      var line = find(id, size); if (!line) return { ok: false };
-      var max = byId[id].stock[size] || 0;
-      if (qty <= 0) return BS.cart.remove(id, size);
+    setQty: function (id, vid, size, qty) {
+      var line = find(id, vid, size); if (!line) return { ok: false };
+      var max = variantOf(line).stock[size] || 0;
+      if (qty <= 0) return BS.cart.remove(id, vid, size);
       line.qty = Math.min(qty, max);
       emit();
       return { ok: qty <= max, msg: qty > max ? 'Stock máximo: ' + max + '.' : '' };
     },
-    remove: function (id, size) {
-      lines = lines.filter(function (l) { return !(l.id === id && l.size === size); });
+    remove: function (id, vid, size) {
+      lines = lines.filter(function (l) { return !(l.id === id && l.variant === vid && l.size === size); });
       emit();
       return { ok: true };
     },
@@ -1334,8 +1467,12 @@ BS.shippingNote = '';
       currency: BS.config.currency,
       items: lines.map(function (l) {
         return {
-          id: l.id,
-          title: l.product.name + ' - Talle ' + l.size,
+          id: l.variant.sku,          // un id por color: mismo formato que la tabla "products" de Supabase
+          product_id: l.id,
+          variant: l.variantId,
+          color: l.variant.color,
+          print_color: l.variant.print,
+          title: l.product.name + ' - ' + l.variant.color + ' - Talle ' + l.size,
           size: l.size,
           quantity: l.qty,
           unit_price: l.unit
@@ -1489,6 +1626,12 @@ BS.shippingNote = '';
     return out.length ? '<div class="badges">' + out.join('') + '</div>' : '';
   }
 
+  /* Colores del círculo de una variante (uno, o dos partidos en diagonal). */
+  function swatchStyle(v) {
+    var a = v.swatch[0], b = v.swatch[1] || a;
+    return '--a:' + esc(a) + ';--b:' + esc(b);
+  }
+
   /* Tarjeta de producto. Los botones de talle (solo con mouse) agregan al carrito sin abrir la ficha. */
   function card(p, opts, i) {
     opts = opts || {};
@@ -1497,9 +1640,19 @@ BS.shippingNote = '';
     var sizes = BS.sizes.map(function (s) {
       return '<li class="' + (BS.catalog.sizeStock(p, s) ? '' : 'is-off') + '">' + esc(s) + '</li>';
     }).join('');
-    var quick = BS.sizes.map(function (s) {
-      return '<button type="button" data-action="quick-add" data-id="' + esc(p.id) + '" data-size="' + esc(s) + '" aria-label="Agregar ' + esc(p.name) + ' talle ' + esc(s) + ' al carrito"' + (BS.catalog.sizeStock(p, s) ? '' : ' disabled') + '>' + esc(s) + '</button>';
-    }).join('');
+    var def = p.variants[0], multi = p.variants.length > 1;
+    /* Con varios colores no se agrega "a ciegas": primero se elige el color en la ficha. */
+    var quick = multi
+      ? '<div class="card__quick card__quick--link"><a href="#producto-' + esc(p.id) + '">ELEGÍ TU COLOR</a></div>'
+      : '<div class="card__quick" role="group" aria-label="Agregar rápido, elegí el talle">' + BS.sizes.map(function (s) {
+        return '<button type="button" data-action="quick-add" data-id="' + esc(p.id) + '" data-variant="' + esc(def.id) + '" data-size="' + esc(s) + '" aria-label="Agregar ' + esc(p.name) + ' talle ' + esc(s) + ' al carrito"' + (BS.catalog.sizeStock(p, s, def) ? '' : ' disabled') + '>' + esc(s) + '</button>';
+      }).join('') + '</div>';
+    var hover = def.images[1] || (multi ? p.variants[1].images[0] : '');
+    var colorLine = multi
+      ? '<p class="card__color card__color--multi"><span class="card__dots" aria-hidden="true">' + p.variants.map(function (v) {
+        return '<i style="' + swatchStyle(v) + '"></i>';
+      }).join('') + '</span>' + p.variants.length + ' colores</p>'
+      : '<p class="card__color">' + esc(def.color) + '</p>';
     var left = opts.showLeft && BS.catalog.lastUnits(p)
       ? '<p class="card__left">Quedan ' + BS.catalog.totalStock(p) + '</p>' : '';
     return '' +
@@ -1507,15 +1660,15 @@ BS.shippingNote = '';
         '<div class="card__media crop">' +
           '<a class="card__media-link" href="#producto-' + esc(p.id) + '" tabindex="-1" aria-hidden="true">' +
             '<img class="card__img card__img--a" src="' + esc(p.images[0]) + '" alt="' + esc(p.name) + '" width="1000" height="1250" loading="lazy" decoding="async">' +
-            (p.images[1] ? '<img class="card__img card__img--b" src="' + esc(p.images[1]) + '" alt="" width="1000" height="1250" loading="lazy" decoding="async">' : '') +
+            (hover ? '<img class="card__img card__img--b" src="' + esc(hover) + '" alt="" width="1000" height="1250" loading="lazy" decoding="async">' : '') +
           '</a>' +
           badges(p) +
           '<span class="card__idx">BKS/' + num + '</span>' +
-          (out ? '' : '<div class="card__quick" role="group" aria-label="Agregar rápido, elegí el talle">' + quick + '</div>') +
+          (out ? '' : quick) +
         '</div>' +
         '<a class="card__body" href="#producto-' + esc(p.id) + '">' +
           '<div class="card__row"><h3 class="card__name">' + esc(p.name) + '</h3>' + price(p, 'card__price') + '</div>' +
-          '<p class="card__color">' + esc(p.color) + '</p>' +
+          colorLine +
           '<ul class="card__sizes" aria-label="Talles">' + sizes + '</ul>' +
           left +
         '</a>' +
@@ -1543,6 +1696,7 @@ BS.shippingNote = '';
   BS.ui.pad = pad;
   BS.ui.icon = icon;
   BS.ui.price = price;
+  BS.ui.swatchStyle = swatchStyle;
   BS.ui.badges = badges;
   BS.ui.card = card;
   BS.ui.grid = grid;
@@ -1782,28 +1936,64 @@ BS.shippingNote = '';
   }
 
   /* ---------- Ficha de producto ---------- */
-  function product(id) {
-    var p = BS.catalog.get(id);
-    if (!p) return null;
-    var out = BS.catalog.soldOut(p);
-    var cat = BS.categories.filter(function (c) { return c.id === p.category; })[0];
+  /* Fotos de una variante. Si tiene una sola, el segundo cuadro es un detalle ampliado de esa misma foto. */
+  function gallery(p, v) {
+    var frames = v.images.map(function (src) { return { src: src, detail: false }; });
+    if (frames.length === 1) frames.push({ src: v.images[0], detail: true });
+    var alt = p.name + ', ' + v.color;
+    return {
+      count: frames.length,
+      html: frames.map(function (f, i) {
+        return '<button class="pdp__shot crop' + (f.detail ? ' pdp__shot--detail' : '') + '" type="button" data-action="zoom" data-src="' + esc(f.src) + '" data-alt="' + esc(alt) + ' ' + (i + 1) + '" aria-label="Ampliar imagen ' + (i + 1) + ' de ' + frames.length + '">' +
+          '<img src="' + esc(f.src) + '" alt="' + esc(alt) + (i ? ', detalle' : '') + '" width="1000" height="1250"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
+          (f.detail ? '<span class="pdp__tag">DETALLE</span>' : '') +
+          '<span class="pdp__zoomhint">' + ui.icon('zoom') + '</span></button>';
+      }).join('')
+    };
+  }
 
-    /* Si el producto tiene una sola foto, el segundo cuadro es un detalle ampliado de esa misma foto. */
-    var frames = p.images.map(function (src) { return { src: src, detail: false }; });
-    if (frames.length === 1) frames.push({ src: p.images[0], detail: true });
+  /* Texto del color elegido, junto a los círculos. */
+  function variantName(v) {
+    return '<b>' + esc(v.print) + '</b><span>Remera ' + esc(v.garment.toLowerCase()) + '</span>';
+  }
 
-    var gallery = frames.map(function (f, i) {
-      return '<button class="pdp__shot crop' + (f.detail ? ' pdp__shot--detail' : '') + '" type="button" data-action="zoom" data-src="' + esc(f.src) + '" data-alt="' + esc(p.name) + ' ' + (i + 1) + '" aria-label="Ampliar imagen ' + (i + 1) + ' de ' + frames.length + '">' +
-        '<img src="' + esc(f.src) + '" alt="' + esc(p.name) + (i ? ', detalle' : '') + '" width="1000" height="1250"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + '>' +
-        (f.detail ? '<span class="pdp__tag">DETALLE</span>' : '') +
-        '<span class="pdp__zoomhint">' + ui.icon('zoom') + '</span></button>';
-    }).join('');
+  /* Círculos de color, agrupados por color de remera cuando el diseño viene en más de uno. */
+  function swatches(p, selected) {
+    var groups = [];
+    p.variants.forEach(function (v) {
+      var g = groups.filter(function (x) { return x.garment === v.garment; })[0];
+      if (!g) groups.push(g = { garment: v.garment, list: [] });
+      g.list.push(v);
+    });
+    return '<div class="swatches" role="group" aria-label="Color de estampa">' +
+      '<p class="label swatches__title">ESTAMPA</p>' +
+      groups.map(function (g) {
+        return '<div class="swatches__group">' +
+          (groups.length > 1 ? '<span class="swatches__garment">' + esc(g.garment) + '</span>' : '') +
+          '<div class="swatches__row">' + g.list.map(function (v) {
+            var label = 'Estampa ' + v.print + ', remera ' + v.garment.toLowerCase();
+            return '<button type="button" class="swatch" data-action="variant" data-variant="' + esc(v.id) + '" aria-pressed="' + (v === selected) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '" style="' + ui.swatchStyle(v) + '"><span></span></button>';
+          }).join('') + '</div></div>';
+      }).join('') +
+      '<p class="swatches__name" id="pdp-variant-name" aria-live="polite">' + variantName(selected) + '</p>' +
+    '</div>';
+  }
 
-    var sizes = BS.sizes.map(function (s) {
-      var st = BS.catalog.sizeStock(p, s);
-      return '<button type="button" class="size" data-action="size" data-size="' + esc(s) + '" aria-pressed="false"' + (st ? '' : ' disabled') + '>' +
+  function sizeButtons(p, v, selected) {
+    return BS.sizes.map(function (s) {
+      var st = BS.catalog.sizeStock(p, s, v);
+      return '<button type="button" class="size" data-action="size" data-size="' + esc(s) + '" aria-pressed="' + (s === selected && !!st) + '"' + (st ? '' : ' disabled') + '>' +
         esc(s) + (st && st <= 3 ? '<span class="size__left">' + st + '</span>' : '') + '</button>';
     }).join('');
+  }
+
+  function product(key) {
+    var r = BS.catalog.resolve(key);
+    if (!r) return null;
+    var p = r.product, v = r.variant;
+    var out = !BS.sizes.some(function (s) { return BS.catalog.sizeStock(p, s, v); });
+    var cat = BS.categories.filter(function (c) { return c.id === p.category; })[0];
+    var gal = gallery(p, v);
 
     function spec(label, value) {
       if (value) return '<div class="spec"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
@@ -1813,24 +2003,27 @@ BS.shippingNote = '';
     var shipText = BS.shippingNote || 'El costo y el plazo de envío se informan al confirmar el pedido.';
 
     var html = '' +
-      '<article class="wrap pdp" data-id="' + esc(p.id) + '">' +
+      '<article class="wrap pdp" data-id="' + esc(p.id) + '" data-variant="' + esc(v.id) + '">' +
         '<nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a><span>/</span><a href="#tienda-' + esc(p.category) + '">' + esc(cat ? cat.label : 'Shop') + '</a><span>/</span><span aria-current="page">' + esc(p.name) + '</span></nav>' +
         '<div class="pdp__grid">' +
-          '<div>' +
-            '<div class="pdp__gallery" id="pdp-gallery" aria-label="Galería">' + gallery + '</div>' +
-            '<p class="pdp__counter" aria-hidden="true"><span id="pdp-ct">01</span>&nbsp;/&nbsp;' + pad(frames.length) + '</p>' +
+          '<div class="pdp__stage">' +
+            '<div class="pdp__media">' +
+              '<div class="pdp__gallery" id="pdp-gallery" aria-label="Galería">' + gal.html + '</div>' +
+              '<p class="pdp__counter" aria-hidden="true"><span id="pdp-ct">01</span>&nbsp;/&nbsp;<span id="pdp-total">' + pad(gal.count) + '</span></p>' +
+            '</div>' +
+            swatches(p, v) +
           '</div>' +
           '<div class="pdp__info">' +
             ui.badges(p) +
             '<p class="label">BKS/' + pad(BS.products.indexOf(p) + 1) + '</p>' +
             '<h1 class="pdp__name">' + esc(p.name) + '</h1>' +
             '<div class="pdp__price">' + ui.price(p) + '</div>' +
-            '<p class="pdp__color label">COLOR · <b>' + esc(p.color).toUpperCase() + '</b></p>' +
+            '<p class="pdp__color label">COLOR · <b id="pdp-color">' + esc(v.color.toUpperCase()) + '</b></p>' +
             (p.specs && (p.specs.fit || p.specs.composicion) ? '<p class="pdp__fit label">' + [p.specs.fit, p.specs.composicion].filter(Boolean).map(function (t) { return '<b>' + esc(t).toUpperCase() + '</b>'; }).join(' · ') + '</p>' : '') +
             '<div class="pdp__sizes">' +
               '<div class="pdp__row"><span class="label">TALLE</span>' +
                 (cfg.showSizeGuide ? '<button class="linkbtn" type="button" data-action="size-guide" data-cat="' + esc(p.category) + '">Guía de talles</button>' : '') + '</div>' +
-              '<div class="sizes" role="group" aria-label="Elegí tu talle">' + sizes + '</div>' +
+              '<div class="sizes" role="group" aria-label="Elegí tu talle">' + sizeButtons(p, v) + '</div>' +
               '<p class="pdp__msg" id="pdp-msg" role="status" aria-live="polite"></p>' +
             '</div>' +
             '<div class="pdp__buy">' +
@@ -1842,12 +2035,12 @@ BS.shippingNote = '';
               '<button class="btn btn--solid btn--wide" type="button" data-action="add"' + (out ? ' disabled' : '') + '>' + (out ? 'AGOTADO' : 'ADD TO CART') + '</button>' +
             '</div>' +
             '<p class="pdp__order"><strong>HECHO POR PEDIDO.</strong> Al finalizar la compra se abre WhatsApp para coordinar con nosotros el pago y el envío.</p>' +
-            '<details class="acc" open><summary>Descripción</summary><p>' + esc(p.description) + '</p></details>' +
+            '<details class="acc" open><summary>Descripción</summary><p id="pdp-desc">' + esc(v.description) + '</p></details>' +
             '<details class="acc"><summary>Composición y características</summary><dl class="specs">' +
               spec('Fit', p.specs && p.specs.fit) +
               spec('Estampa', p.specs && p.specs.estampa) +
               spec('Composición', p.specs && p.specs.composicion) +
-              spec('Color', p.color) +
+              '<div class="spec"><dt>Color</dt><dd id="pdp-spec-color">' + esc(v.color) + '</dd></div>' +
               spec('Origen', 'Hecho en Argentina') +
             '</dl></details>' +
             '<details class="acc"><summary>Envíos</summary><p>' + esc(shipText) + '</p></details>' +
@@ -1856,22 +2049,22 @@ BS.shippingNote = '';
         '<section class="sec related" aria-labelledby="rel-title"><header class="sec-head rv"><div><p class="label">COMPLETÁ EL LOOK</p><h2 class="h2" id="rel-title">RELATED</h2></div></header>' +
           ui.grid(BS.catalog.related(p, 4)) + '</section>' +
       '</article>' +
-      '<div class="buybar" aria-hidden="true"><div class="buybar__info"><span class="buybar__name">' + esc(p.name) + '</span>' + ui.price(p) + '</div>' +
+      '<div class="buybar" aria-hidden="true"><div class="buybar__info"><span class="buybar__name">' + esc(p.name) + '</span><span class="buybar__variant" id="pdp-bar-color">' + esc(v.color) + '</span>' + ui.price(p) + '</div>' +
         '<button class="btn btn--solid" type="button" tabindex="-1" data-action="add"' + (out ? ' disabled' : '') + '>' + (out ? 'AGOTADO' : 'ADD TO CART') + '</button></div>';
 
     var origin = (cfg.siteUrl || '').replace(/\/$/, '');
     var imgAbs = function (s) { return origin ? origin + '/' + s : s; };
     var jsonLd = {
       '@context': 'https://schema.org', '@type': 'Product',
-      name: p.name, description: p.description, color: p.color,
-      image: p.images.map(imgAbs), brand: { '@type': 'Brand', name: NAME },
+      name: p.name, description: v.description, color: v.color,
+      image: v.images.map(imgAbs), brand: { '@type': 'Brand', name: NAME },
       offers: {
         '@type': 'Offer', priceCurrency: cfg.currency, price: p.price,
         availability: out ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
         url: origin ? origin + '/#producto-' + p.id : undefined
       }
     };
-    return { html: html, title: p.name + ' | ' + NAME, description: p.description + ' ' + NAME + ', streetwear premium hecho en Argentina.', jsonLd: jsonLd, image: p.images[0] };
+    return { html: html, title: p.name + ' | ' + NAME, description: v.description + ' ' + NAME + ', streetwear premium hecho en Argentina.', jsonLd: jsonLd, image: v.images[0] };
   }
 
   /* ---------- Centro de ayuda (FAQ) ---------- */
@@ -1928,6 +2121,7 @@ BS.shippingNote = '';
     };
   }
 
+  BS.pdpParts = { gallery: gallery, variantName: variantName, sizeButtons: sizeButtons };
   BS.views = { home: home, about: about, shop: shop, category: category, collections: collections, collection: collection, product: product, info: info, listing: listing, shopState: shopState, LISTS: LISTS, pending: pending };
 })();
 
@@ -2125,7 +2319,7 @@ BS.shippingNote = '';
     var blocks = lines.map(function (l, i) {
       return '[PRODUCTO ' + (i < 9 ? '0' : '') + (i + 1) + ']\n' +
         'Prenda: ' + l.product.name + '\n' +
-        'Color: ' + l.product.color + '\n' +
+        'Color: ' + l.variant.color + '\n' +
         'Talle: ' + l.size + '\n' +
         'Cantidad: ' + l.qty;
     });
@@ -2153,21 +2347,23 @@ BS.shippingNote = '';
     }
     var save = BS.cart.savings();
     body.innerHTML = '<ul class="cart__lines">' + lines.map(function (l) {
-      var p = l.product;
+      var p = l.product, v = l.variant, href = '#producto-' + esc(v.sku);
+      var data = ' data-id="' + esc(p.id) + '" data-variant="' + esc(v.id) + '" data-size="' + esc(l.size) + '"';
       return '<li class="cline">' +
-        '<a class="cline__img" href="#producto-' + esc(p.id) + '"><img src="' + esc(p.images[0]) + '" alt="" width="1000" height="1250"></a>' +
+        '<a class="cline__img" href="' + href + '"><img src="' + esc(v.images[0]) + '" alt="" width="1000" height="1250"></a>' +
         '<div class="cline__info">' +
-          '<a class="cline__name" href="#producto-' + esc(p.id) + '">' + esc(p.name) + '</a>' +
+          '<a class="cline__name" href="' + href + '">' + esc(p.name) + '</a>' +
+          '<p class="label cline__color"><i style="' + ui.swatchStyle(v) + '" aria-hidden="true"></i>' + esc(v.color) + '</p>' +
           '<p class="label">TALLE ' + esc(l.size) + '</p>' +
           '<div class="cline__row">' +
-            '<div class="qty qty--sm" role="group" aria-label="Cantidad de ' + esc(p.name) + ' talle ' + esc(l.size) + '">' +
-              '<button type="button" data-action="cart-dec" data-id="' + esc(p.id) + '" data-size="' + esc(l.size) + '" aria-label="Menos">' + ui.icon('minus') + '</button>' +
+            '<div class="qty qty--sm" role="group" aria-label="Cantidad de ' + esc(p.name) + ' ' + esc(v.color) + ' talle ' + esc(l.size) + '">' +
+              '<button type="button" data-action="cart-dec"' + data + ' aria-label="Menos">' + ui.icon('minus') + '</button>' +
               '<output>' + l.qty + '</output>' +
-              '<button type="button" data-action="cart-inc" data-id="' + esc(p.id) + '" data-size="' + esc(l.size) + '" aria-label="Más"' + (l.qty >= l.max ? ' disabled' : '') + '>' + ui.icon('plus') + '</button>' +
+              '<button type="button" data-action="cart-inc"' + data + ' aria-label="Más"' + (l.qty >= l.max ? ' disabled' : '') + '>' + ui.icon('plus') + '</button>' +
             '</div>' +
             '<span class="cline__total">' + esc(BS.money(l.total)) + '</span>' +
           '</div>' +
-          '<button type="button" class="linkbtn" data-action="cart-remove" data-id="' + esc(p.id) + '" data-size="' + esc(l.size) + '">Quitar</button>' +
+          '<button type="button" class="linkbtn" data-action="cart-remove"' + data + '>Quitar</button>' +
         '</div></li>';
     }).join('') + '</ul>' +
     '<div class="cart__sum">' +
@@ -2232,7 +2428,36 @@ BS.shippingNote = '';
   /* ================= Ficha de producto ================= */
   function pdp() { return $('.pdp'); }
   function selSize() { var b = $('.size[aria-pressed="true"]'); return b ? b.getAttribute('data-size') : null; }
-  function qtyMax(p, size) { return size ? BS.catalog.sizeStock(p, size) : 10; }
+  function selVariant() {
+    var el = pdp(), p = BS.catalog.get(el.getAttribute('data-id'));
+    return { p: p, v: BS.catalog.variant(p, el.getAttribute('data-variant')) };
+  }
+  function qtyMax(sel, size) { return size ? BS.catalog.sizeStock(sel.p, size, sel.v) : 10; }
+
+  /* Cambia el color elegido sin recargar la ficha: fotos, nombre, talles, botones y dirección. */
+  function selectVariant(vid) {
+    var el = pdp(), p = BS.catalog.get(el.getAttribute('data-id')), v = BS.catalog.variant(p, vid);
+    if (!v || el.getAttribute('data-variant') === vid) return;
+    var size = selSize(), parts = BS.pdpParts;
+    el.setAttribute('data-variant', vid);
+    $$('.swatch').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-variant') === vid)); });
+    var gal = $('#pdp-gallery'), g = parts.gallery(p, v);
+    gal.innerHTML = g.html; gal.scrollLeft = 0; gal.classList.remove('is-swapping'); void gal.offsetWidth; gal.classList.add('is-swapping');
+    $('#pdp-ct').textContent = ui.pad(1); $('#pdp-total').textContent = ui.pad(g.count);
+    $('#pdp-variant-name').innerHTML = parts.variantName(v);
+    $('#pdp-color').textContent = v.color.toUpperCase();
+    $('#pdp-spec-color').textContent = v.color;
+    $('#pdp-bar-color').textContent = v.color;
+    $('#pdp-desc').textContent = v.description;
+    $('.sizes').innerHTML = parts.sizeButtons(p, v, size);
+    var out = !BS.sizes.some(function (s) { return BS.catalog.sizeStock(p, s, v); });
+    $$('[data-action="add"]').forEach(function (b) { b.disabled = out; b.textContent = out ? 'AGOTADO' : 'ADD TO CART'; });
+    var q = parseInt($('#qty-val').textContent, 10) || 1;
+    setQty(Math.max(1, Math.min(q, qtyMax({ p: p, v: v }, selSize()))));
+    pdpMsg(size && !selSize() ? 'El talle ' + size + ' no está disponible en este color.' : '');
+    /* La dirección guarda el color, así se puede compartir el link exacto. */
+    try { history.replaceState(history.state, '', '#producto-' + v.sku); } catch (e) { /* sin historial */ }
+  }
   function setQty(v) { var o = $('#qty-val'); if (o) o.textContent = v; }
   function pdpMsg(m, ok) { var el = $('#pdp-msg'); if (el) { el.textContent = m || ''; el.classList.toggle('is-ok', !!ok); } }
 
@@ -2245,6 +2470,8 @@ BS.shippingNote = '';
       barIO = new IntersectionObserver(function (es) { root.classList.toggle('has-bar', !es[0].isIntersecting); });
       barIO.observe(buy);
     }
+    /* Precarga las fotos de los demás colores para que el cambio sea inmediato. */
+    if (pdp()) BS.catalog.get(pdp().getAttribute('data-id')).variants.forEach(function (v) { new Image().src = v.images[0]; });
     var gal = $('#pdp-gallery'), ct = $('#pdp-ct');
     if (gal && ct) gal.addEventListener('scroll', function () {
       var shots = gal.children, w = shots[0].offsetWidth + 6;
@@ -2258,7 +2485,8 @@ BS.shippingNote = '';
     if (!q.trim()) { out.innerHTML = '<p class="search__hint">Buscá por nombre, categoría o colección.</p>'; return; }
     var list = BS.catalog.search(q).slice(0, 8);
     out.innerHTML = list.length ? '<ul class="sres">' + list.map(function (p) {
-      return '<li><a class="sres__item" href="#producto-' + esc(p.id) + '"><img src="' + esc(p.images[0]) + '" alt="" width="1000" height="1250">' +
+      var v = BS.catalog.matchVariant(p, q);
+      return '<li><a class="sres__item" href="#producto-' + esc(v ? v.sku : p.id) + '"><img src="' + esc(v ? v.images[0] : p.images[0]) + '" alt="" width="1000" height="1250">' +
         '<span><span class="sres__name">' + esc(p.name) + '</span>' + ui.price(p) + (BS.catalog.soldOut(p) ? ' <span class="label">AGOTADO</span>' : '') + '</span></a></li>';
     }).join('') + '</ul>' : '<p class="search__hint">Sin resultados para “' + esc(q) + '”.</p>';
   }
@@ -2323,7 +2551,8 @@ BS.shippingNote = '';
     if (a && a.closest('dialog')) closeAll();
     var el = e.target.closest('[data-action]');
     if (!el) return;
-    var act = el.getAttribute('data-action'), id = el.getAttribute('data-id'), size = el.getAttribute('data-size');
+    var act = el.getAttribute('data-action'), id = el.getAttribute('data-id'), size = el.getAttribute('data-size'), vid = el.getAttribute('data-variant');
+    var sameLine = function (l) { return l.id === id && l.variantId === vid && l.size === size; };
     switch (act) {
       case 'open-menu': openDlg('menu'); break;
       case 'open-search': openDlg('search'); renderSearch(''); setTimeout(function () { var i = $('#search-input'); if (i) { i.value = ''; i.focus(); } }, 30); break;
@@ -2335,38 +2564,38 @@ BS.shippingNote = '';
         var img = $('#lb-img'); img.src = el.getAttribute('data-src'); img.alt = el.getAttribute('data-alt') || '';
         $('#lb').classList.remove('is-zoomed'); openDlg('lightbox'); break;
       }
+      case 'variant': selectVariant(vid); break;
       case 'size': {
         if (el.disabled) break;
         $$('.size').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
         el.setAttribute('aria-pressed', 'true');
-        var p = BS.catalog.get(pdp().getAttribute('data-id'));
         var q = parseInt($('#qty-val').textContent, 10) || 1;
-        setQty(Math.min(q, qtyMax(p, size)));
+        setQty(Math.min(q, qtyMax(selVariant(), size)));
         pdpMsg('');
         break;
       }
-      case 'qty-inc': { var pp = BS.catalog.get(pdp().getAttribute('data-id')); var cur = parseInt($('#qty-val').textContent, 10) || 1; var mx = qtyMax(pp, selSize()); if (cur < mx) setQty(cur + 1); else pdpMsg(selSize() ? 'Stock máximo en talle ' + selSize() + ': ' + mx + '.' : ''); break; }
+      case 'qty-inc': { var pp = selVariant(); var cur = parseInt($('#qty-val').textContent, 10) || 1; var mx = qtyMax(pp, selSize()); if (cur < mx) setQty(cur + 1); else pdpMsg(selSize() ? 'Stock máximo en talle ' + selSize() + ': ' + mx + '.' : ''); break; }
       case 'qty-dec': { var c2 = parseInt($('#qty-val').textContent, 10) || 1; if (c2 > 1) setQty(c2 - 1); break; }
       case 'add': {
-        var pid = pdp().getAttribute('data-id'), s = selSize();
+        var sel = selVariant(), s = selSize();
         if (!s) {
           pdpMsg('Elegí un talle para continuar.');
           var g = $('.sizes');
           if (g) { g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); try { g.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) { /* sin scroll */ } }
           break;
         }
-        var r = BS.cart.add(pid, s, parseInt($('#qty-val').textContent, 10) || 1);
+        var r = BS.cart.add(sel.p.id, sel.v.id, s, parseInt($('#qty-val').textContent, 10) || 1);
         if (!r.ok) { pdpMsg(r.msg); break; }
         pdpMsg(''); setQty(1); toast('Agregado al carrito.'); openDlg('cart'); break;
       }
       case 'quick-add': {
-        var rq = BS.cart.add(id, size, 1);
+        var rq = BS.cart.add(id, vid, size, 1);
         if (!rq.ok) { toast(rq.msg); break; }
         toast('Agregado al carrito.'); openDlg('cart'); break;
       }
-      case 'cart-inc': { var ln = BS.cart.lines().filter(function (l) { return l.id === id && l.size === size; })[0]; if (ln) { var rr = BS.cart.setQty(id, size, ln.qty + 1); if (!rr.ok) toast(rr.msg); } break; }
-      case 'cart-dec': { var l2 = BS.cart.lines().filter(function (l) { return l.id === id && l.size === size; })[0]; if (l2) BS.cart.setQty(id, size, l2.qty - 1); break; }
-      case 'cart-remove': BS.cart.remove(id, size); break;
+      case 'cart-inc': { var ln = BS.cart.lines().filter(sameLine)[0]; if (ln) { var rr = BS.cart.setQty(id, vid, size, ln.qty + 1); if (!rr.ok) toast(rr.msg); } break; }
+      case 'cart-dec': { var l2 = BS.cart.lines().filter(sameLine)[0]; if (l2) BS.cart.setQty(id, vid, size, l2.qty - 1); break; }
+      case 'cart-remove': BS.cart.remove(id, vid, size); break;
       case 'checkout': checkout(); break;
       case 'copy-order': copyOrder(); break;
     }

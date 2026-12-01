@@ -63,6 +63,19 @@ Todo está en `index.html`, dentro del `<script>`.
 7. **Newsletter** — `BS.config.newsletterEndpoint`
    - Está vacío: el formulario avisa que todavía no está conectado.
 
+## Productos y colores
+
+Cada **diseño** es un solo producto en `BS.products`. Los colores van dentro de `variants`; la primera es la que se muestra por defecto.
+
+Para sumar un color:
+
+1. Subí el mockup a `img/` (1000 x 1250 px).
+2. Agregá un objeto a `variants` del diseño: `id` (único en el producto), `sku` (único en la tienda), `garment` (color de remera), `print` (color de estampa), `color` (texto del pedido, ej. `Negro / Mostaza`), `swatch` (uno o dos colores para el círculo), `images`, `stock` y `description`.
+3. Mientras `images` esté vacío (`[]`), ese color no se publica.
+4. Si usás Supabase, agregá también el `sku` a `supabase/seed/002_products.sql`.
+
+El precio se define una vez por diseño. Los links y carritos anteriores (un id por color) siguen funcionando.
+
 ## Pagos y envíos
 
 - **Pagos**: `BS.config.payments.provider` está en `'none'`. Hoy "Finalizar compra" arma el pedido para copiarlo o enviarlo por WhatsApp. Para cobrar con Mercado Pago hace falta un backend propio que cree la preferencia de pago con tu Access Token (secreto, nunca va en la web) y devuelva `{ init_point }`. Después se cargan `provider: 'mercadopago'` y `checkoutEndpoint` con la URL de ese backend.
