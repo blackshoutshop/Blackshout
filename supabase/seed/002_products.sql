@@ -7,6 +7,8 @@
 
 insert into public.products (id, name, category, collection, color, price, sizes) values
   ('bs-logued', 'BS LOGUED', 'remeras', 'monogram', 'Negro / Blanco', 25000.00, array['S','M','L','XL']),
+  ('bs-logued-blanca-negro', 'BS LOGUED', 'remeras', 'monogram', 'Blanco / Negro', 25000.00, array['S','M','L','XL']),
+  ('bs-logued-blanca-azul', 'BS LOGUED', 'remeras', 'monogram', 'Blanco / Azul', 25000.00, array['S','M','L','XL']),
   ('ww-negra-rosa', 'Worldwide Tee Negra Rosa', 'remeras', 'worldwide', 'Negro / Rosa', 25000.00, array['S','M','L','XL']),
   ('ww-negra-bordo', 'Worldwide Tee Negra Bordó', 'remeras', 'worldwide', 'Negro / Bordó', 25000.00, array['S','M','L','XL']),
   ('bs-crema-celeste-grande', 'BS Oval Tee Crema Celeste Grande', 'remeras', 'bs-oval', 'Crema / Celeste', 25000.00, array['S','M','L','XL']),
