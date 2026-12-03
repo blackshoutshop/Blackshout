@@ -13,7 +13,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070707'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-style='italic' font-weight='900' font-size='30' fill='%23f1f0ec'%3EBS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="image" href="img/logo.png">
 <script>document.documentElement.className+=' js';</script>
 <style>
@@ -166,7 +167,7 @@ html.is-home main { padding-top: 0; }
 
 /* grano de película, apenas perceptible */
 .grain::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -588,90 +589,13 @@ dialog.dlg--lb { position: fixed; inset: 0; width: 100%; height: 100%; backgroun
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translateX(-50%); } }
 
 /* ---------- Pantalla de carga ---------- */
-.loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; align-content: center; gap: 22px; background: #000; animation: loaderOut .6s ease 1.05s forwards; }
-.loader img { width: min(62vw, 420px); height: auto; animation: loaderLogo .7s var(--ease-out) both; }
+.loader { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; align-content: center; gap: 22px; background: #000; animation: loaderOut .25s ease .35s forwards; }
+.loader img { width: min(62vw, 420px); height: auto; animation: loaderLogo .3s var(--ease-out) both; }
 .loader__bar { width: min(62vw, 420px); height: 1px; background: #222; overflow: hidden; }
-.loader__bar::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; animation: loaderBar 1s var(--ease) forwards; }
+.loader__bar::after { content: ""; display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; animation: loaderBar .35s var(--ease) forwards; }
 @keyframes loaderLogo { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes loaderBar { to { transform: scaleX(1); } }
 @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
-
-/* ---------- Cartel de inicio: Black Friday ---------- */
-dialog.dlg--promo { margin: auto; width: min(520px, calc(100vw - 32px)); max-height: calc(100svh - 32px); }
-dialog.dlg--promo::backdrop { background: rgba(0, 0, 0, .88); }
-dialog.dlg--promo[open] { animation: dropIn .4s var(--ease-out); }
-.promo { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 48px 24px 28px; background: #070707; border: 1px solid var(--ink); text-align: center; }
-.promo__title { font: italic 900 clamp(3.4rem, 17vw, 6rem)/.88 var(--font-display); font-stretch: 112%; letter-spacing: -.03em; text-transform: uppercase; }
-.promo__title span { display: block; }
-.promo__deal { background: var(--ink); color: #070707; padding: 12px 14px; font: 600 clamp(13px, 3.8vw, 16px)/1.5 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; text-wrap: balance; }
-.promo .btn { align-self: stretch; }
-
-/* ---------- Sonido ambiente ----------
- * Control fijo. Tres estados (data-state):
- *   pending → el navegador bloqueó el autoplay: invitación "ACTIVAR SONIDO"
- *   on      → suena; muestra el volumen (en escritorio aparece al pasar el mouse)
- *   off     → silenciado por el usuario
- */
-.snd[hidden] { display: none; }
-.snd {
-  position: fixed; z-index: 15;
-  left: max(var(--gut), env(safe-area-inset-left, 0px));
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-  display: flex; align-items: center; height: 40px; max-width: calc(100vw - 2 * var(--gut));
-  background: rgba(7, 7, 7, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  border: 1px solid var(--line-2);
-  opacity: 0; transform: translateY(8px); pointer-events: none;
-  transition: opacity .7s var(--ease), transform .7s var(--ease), border-color .3s var(--ease), bottom .5s var(--ease-out);
-}
-@media (max-width: 959px) { html.has-bar .snd { bottom: calc(14px + 76px + env(safe-area-inset-bottom, 0px)); } }
-@media (max-width: 959px) { html:has(.pdp) .snd { top: calc(var(--hdr) + 52px); bottom: auto; left: auto; right: max(var(--gut), env(safe-area-inset-right, 0px)); } }
-@media (min-width: 760px) {
-  .snd { left: auto; right: max(var(--gut), env(safe-area-inset-right, 0px)); }
-}
-.snd.is-ready { opacity: 1; transform: none; pointer-events: auto; }
-.snd:hover, .snd:focus-within { border-color: #66666e; }
-.snd__toggle { display: flex; align-items: center; gap: 12px; height: 100%; padding: 0 14px 0 12px; font: 500 11px/1 var(--font-mono); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
-.snd__tag { color: var(--mute); }
-.snd[data-state="pending"] .snd__txt--live { display: none; }
-.snd:not([data-state="pending"]) .snd__txt--ask { display: none; }
-.snd[data-state="off"] .snd__txt--live { color: var(--mute); }
-.snd__eq { display: flex; align-items: flex-end; gap: 2px; width: 16px; height: 14px; flex: none; }
-.snd__eq i { flex: 1; height: 100%; background: var(--ink); transform: scaleY(.14); transform-origin: 50% 100%; will-change: transform; }
-.snd[data-state="on"] .snd__eq i { animation: snd-eq 1s ease-in-out infinite alternate; }
-.snd[data-state="on"] .snd__eq i:nth-child(1) { animation-duration: .9s; animation-delay: -.3s; }
-.snd[data-state="on"] .snd__eq i:nth-child(2) { animation-duration: 1.25s; animation-delay: -.8s; }
-.snd[data-state="on"] .snd__eq i:nth-child(3) { animation-duration: .75s; animation-delay: -.1s; }
-.snd[data-state="on"] .snd__eq i:nth-child(4) { animation-duration: 1.1s; animation-delay: -.55s; }
-.snd.is-loading .snd__eq i, .snd.is-loading .snd__eq i:nth-child(n) { animation: snd-load 1.2s ease-in-out infinite alternate; animation-delay: 0s; }
-.snd.is-silent .snd__eq i, .snd.is-silent .snd__eq i:nth-child(n) { animation: none; transform: scaleY(.14); }
-@keyframes snd-eq { from { transform: scaleY(.18); } to { transform: scaleY(1); } }
-@keyframes snd-load { from { transform: scaleY(.14); } to { transform: scaleY(.55); } }
-.snd[data-state="pending"] { border-color: var(--ink); }
-.snd[data-state="pending"]::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--ink); pointer-events: none; animation: snd-ping 2.6s var(--ease) infinite; }
-@keyframes snd-ping { 0% { transform: scale(1); opacity: .8; } 70%, 100% { transform: scale(1.07, 1.5); opacity: 0; } }
-.snd__vol { display: flex; align-items: center; width: 0; padding: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: width .45s var(--ease), padding .45s var(--ease), opacity .3s var(--ease); }
-.snd[data-state="on"] .snd__vol { width: 96px; padding: 0 14px 0 2px; opacity: 1; visibility: visible; }
-@media (hover: hover) and (pointer: fine) {
-  .snd[data-state="on"] .snd__vol { width: 0; padding: 0; opacity: 0; }
-  .snd[data-state="on"]:hover .snd__vol, .snd[data-state="on"]:focus-within .snd__vol { width: 116px; padding: 0 14px 0 2px; opacity: 1; }
-}
-.snd__range { -webkit-appearance: none; appearance: none; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer; --v: 50%; }
-.snd__range::-webkit-slider-runnable-track { height: 32px; background: linear-gradient(to right, var(--ink) var(--v), #3a3a40 var(--v)) center / 100% 1px no-repeat; }
-.snd__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 10px; height: 10px; margin-top: 11px; border: 0; border-radius: 0; background: var(--ink); }
-.snd__range::-moz-range-track { height: 1px; background: #3a3a40; }
-.snd__range::-moz-range-progress { height: 1px; background: var(--ink); }
-.snd__range::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 0; background: var(--ink); }
-@media (pointer: coarse) {
-  .snd__range::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: 9px; }
-  .snd__range::-moz-range-thumb { width: 14px; height: 14px; }
-}
-@media (max-width: 520px) {
-  .snd__tag { display: none; }
-  .snd[data-state="on"] .snd__vol { width: 88px; }
-}
-/* Que el control no tape contenido propio de la tienda. */
-.has-snd .footer__bar { padding-bottom: calc(22px + 54px + env(safe-area-inset-bottom, 0px)); }
-.has-snd .hero__copy { padding-bottom: calc(clamp(22px, 3.6vw, 52px) + 54px + env(safe-area-inset-bottom, 0px)); }
 
 /* ---------- Centro de ayuda / FAQ (#info-faq) ---------- */
 .faq { display: grid; gap: clamp(36px, 6vw, 72px); padding-bottom: clamp(72px, 10vw, 150px); }
@@ -714,6 +638,13 @@ dialog.dlg--promo[open] { animation: dropIn .4s var(--ease-out); }
   .marquee__track { animation: none; }
   .js .rv { opacity: 1; transform: none; }
   .faq__a, .faq__a > div { transition: none; }
+}
+/* ---------- Rendimiento en celular ---------- */
+@media (max-width: 959px) {
+  .header, html.is-home .header.is-solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .header { background: rgba(7, 7, 7, .96); }
+  html.is-home .header:not(.is-solid) { background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0)); }
+  dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 </style>
 </head>
@@ -812,24 +743,6 @@ dialog.dlg--promo[open] { animation: dropIn .4s var(--ease-out); }
   <button class="iconbtn lb__close" type="button" data-action="close" aria-label="Cerrar imagen"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="lb" id="lb"><img id="lb-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
   <span class="lb__hint">Tocá la imagen para ampliar</span>
-</dialog>
-
-<!-- Sonido ambiente: controles (la lógica está en el script "Sonido ambiente", al final) -->
-<div id="snd" class="snd" data-state="pending" role="group" aria-label="Sonido ambiente" hidden>
-  <button id="snd-toggle" class="snd__toggle" type="button">
-    <span class="snd__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="snd__txt snd__txt--ask">Activar sonido</span>
-    <span class="snd__txt snd__txt--live"><span class="snd__tag">Sonido</span> <span id="snd-st">OFF</span></span>
-  </button>
-  <div class="snd__vol"><input id="snd-vol" class="snd__range" type="range" min="0" max="100" step="1" value="50" aria-label="Volumen"></div>
-</div>
-
-<dialog id="promo" class="dlg--promo" aria-labelledby="promo-title" aria-describedby="promo-deal">
-  <div class="promo">
-    <h2 class="promo__title" id="promo-title"><span>BLACK</span> <span>FRIDAY</span></h2>
-    <p class="promo__deal" id="promo-deal">2X1 EN TODA LA TIENDA WEB</p>
-    <button class="btn btn--solid" type="button" data-action="close" autofocus>ACEPTAR</button>
-  </div>
 </dialog>
 
 <div id="toast" popover="manual" role="status" aria-live="polite"></div>
@@ -2731,256 +2644,5 @@ BS.shippingNote = '';
 
 </script>
 
-<script>
-/*
- * BLACKSHOUT — sonido ambiente.
- *
- * Reproduce los primeros 40 s de la instrumental en loop infinito y sin cortes.
- * El bucle lo hace el motor de audio (Web Audio API, loopStart/loopEnd con precisión de
- * muestra), no un temporizador ni el evento "ended": por eso no hay silencio entre vueltas.
- *
- * Vive fuera de #app. El router de la tienda solo reemplaza el contenido de #app, así que
- * la música sigue de largo al cambiar de sección y nunca se reinicia.
- *
- * Carga: nada se descarga hasta que la página terminó de cargar y el navegador está ocioso
- * (~640 KB, prioridad baja). Con "ahorro de datos" o conexión 2G solo se descarga si la
- * persona toca el control. Si eligió OFF en una visita anterior, no se descarga nada.
- *
- * Autoplay: se intenta arrancar solo. Si el navegador lo bloquea (móviles, Safari, Chrome sin
- * interacción previa) el control pasa a "ACTIVAR SONIDO" y el primer toque en cualquier
- * parte de la página lo enciende (CFG.startOnFirstGesture = false para exigir el botón).
- */
-(function () {
-  'use strict';
-
-  var CFG = {
-    src: 'audio/blackshout-ambient-loop.mp3', // ruta del MP3 de 40 s
-    loopSeconds: 40,          // el loop vuelve al segundo 0 al llegar acá
-    volume: 50,               // volumen inicial (0–100)
-    maxGain: 0.9,             // techo de ganancia: el slider al 100 % = 0.9
-    startOnFirstGesture: true,
-    revealDelay: 1700         // ms: espera a que termine la pantalla de carga
-  };
-  var KEY_STATE = 'bs.sound', KEY_VOL = 'bs.sound.vol';
-
-  var box = document.getElementById('snd');
-  var toggle = document.getElementById('snd-toggle');
-  var range = document.getElementById('snd-vol');
-  var stEl = document.getElementById('snd-st');
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if (!box || !toggle || !range || !AC) return; // sin soporte: el control queda oculto
-
-  function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function write(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* modo privado */ } }
-
-  var conn = navigator.connection;
-  var saver = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
-  var vol = parseInt(read(KEY_VOL), 10);
-  if (!(vol >= 0 && vol <= 100)) vol = CFG.volume;
-  var want = read(KEY_STATE) === 'off' ? 'off' : 'on'; // lo que pidió la persona
-
-  var ctx, gain, buffer, node, loading, busy = false, selfSuspended = false, armed = false, suspendTimer;
-
-  /* ---------- Motor de audio ---------- */
-  function ensureCtx() {
-    if (ctx) return ctx;
-    try { ctx = new AC({ latencyHint: 'playback' }); } catch (e) { ctx = new AC(); }
-    gain = ctx.createGain();
-    gain.gain.value = 0;
-    gain.connect(ctx.destination);
-    ctx.onstatechange = onState;
-    // iOS: "ambient" convive con la música de otras apps (no la pausa) y respeta el modo silencio.
-    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* no soportado */ }
-    return ctx;
-  }
-
-  function load() {
-    if (buffer) return Promise.resolve(buffer);
-    if (loading) return loading;
-    ensureCtx();
-    loading = fetch(CFG.src, { priority: 'low' })
-      .then(function (r) { if (!r.ok) throw new Error('audio ' + r.status); return r.arrayBuffer(); })
-      .then(function (ab) { return new Promise(function (ok, bad) { ctx.decodeAudioData(ab, ok, bad); }); })
-      .then(function (b) { buffer = b; return b; })
-      .catch(function (e) { loading = null; throw e; }); // permite reintentar
-    return loading;
-  }
-
-  function level() { return Math.pow(vol / 100, 2) * CFG.maxGain; } // curva perceptual
-  function ramp(target, tc) { // transición suave, sin clicks
-    var g = gain.gain, t = ctx.currentTime;
-    g.cancelScheduledValues(t);
-    g.setValueAtTime(g.value, t);
-    g.setTargetAtTime(target, t, tc);
-  }
-
-  function begin() { // crea la fuente UNA sola vez y sube el volumen
-    if (!node) {
-      node = ctx.createBufferSource();
-      node.buffer = buffer;
-      node.loop = true;
-      node.loopStart = 0;
-      node.loopEnd = Math.min(CFG.loopSeconds, buffer.duration);
-      node.connect(gain);
-      node.start(0);
-    }
-    ramp(level(), 0.45);
-  }
-
-  function delay(ms, v) { return new Promise(function (ok) { setTimeout(function () { ok(v); }, ms); }); }
-  function tryResume(wait) { // true si el contexto quedó "running"
-    if (ctx.state === 'running') return Promise.resolve(true);
-    return Promise.race([ctx.resume().then(function () { return ctx.state === 'running'; }), delay(wait, false)]);
-  }
-
-  /* ---------- Encendido / apagado ---------- */
-  function attempt(gesture) {
-    want = 'on'; busy = true; selfSuspended = false;
-    clearTimeout(suspendTimer);
-    ensureCtx();
-    if (gesture) setUi('on', true);
-    var running = tryResume(gesture ? 2500 : 300); // resume() va síncrono dentro del gesto
-    return Promise.all([load(), running]).then(function (r) {
-      if (want !== 'on') return;
-      if (!r[1]) { setUi('pending'); arm(); return; }
-      begin(); setUi('on'); disarm();
-    }).catch(function () {
-      if (want === 'on') { setUi('pending'); arm(); }
-    }).then(function () { busy = false; });
-  }
-
-  function stop() {
-    want = 'off'; write(KEY_STATE, 'off');
-    disarm(); setUi('off');
-    if (!ctx) return;
-    ramp(0, 0.07);
-    clearTimeout(suspendTimer);
-    suspendTimer = setTimeout(function () { // pausa real: no gasta CPU ni batería, retoma donde quedó
-      if (want === 'off' && ctx.state === 'running') { selfSuspended = true; ctx.suspend(); }
-    }, 420);
-  }
-
-  function onState() {
-    if (want !== 'on' || selfSuspended || document.hidden) return;
-    if (ctx.state !== 'running' && node) { setUi('pending'); arm(); } // llamada entrante, otra app, etc.
-    else if (ctx.state === 'running' && buffer && box.getAttribute('data-state') === 'pending') { begin(); setUi('on'); disarm(); }
-  }
-
-  /* Pausa al salir de la pestaña y retoma al volver (sin reiniciar). */
-  document.addEventListener('visibilitychange', function () {
-    if (!ctx || want !== 'on' || !node) return;
-    clearTimeout(suspendTimer);
-    if (document.hidden) {
-      ramp(0, 0.05);
-      suspendTimer = setTimeout(function () {
-        if (document.hidden && ctx.state === 'running') { selfSuspended = true; ctx.suspend(); }
-      }, 250);
-    } else {
-      selfSuspended = false;
-      tryResume(800).then(function (ok) {
-        if (want !== 'on' || document.hidden) return;
-        if (ok) ramp(level(), 0.35); else { setUi('pending'); arm(); }
-      });
-    }
-  });
-
-  /* ---------- Primer toque en cualquier parte (autoplay bloqueado) ---------- */
-  var GEST = ['pointerup', 'touchend', 'click', 'keydown'];
-  function onGesture(e) {
-    if (busy || (e.target && box.contains(e.target))) return; // el propio control se encarga
-    if (e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta|Escape)$/.test(e.key)) return;
-    attempt(true);
-  }
-  function arm() {
-    if (armed || !CFG.startOnFirstGesture || saver) return;
-    armed = true;
-    GEST.forEach(function (t) { document.addEventListener(t, onGesture, { capture: true, passive: true }); });
-  }
-  function disarm() {
-    if (!armed) return;
-    armed = false;
-    GEST.forEach(function (t) { document.removeEventListener(t, onGesture, { capture: true }); });
-  }
-
-  /* ---------- Interfaz ---------- */
-  function setUi(state, isLoading) {
-    box.setAttribute('data-state', state);
-    box.classList.toggle('is-loading', !!isLoading);
-    if (state === 'pending') { toggle.removeAttribute('aria-pressed'); return; }
-    stEl.textContent = state === 'on' ? 'ON' : 'OFF';
-    toggle.setAttribute('aria-pressed', state === 'on' ? 'true' : 'false');
-  }
-  function paintRange() {
-    range.style.setProperty('--v', vol + '%');
-    range.setAttribute('aria-valuetext', vol + '%');
-    box.classList.toggle('is-silent', vol === 0);
-  }
-
-  toggle.addEventListener('click', function () {
-    if (box.getAttribute('data-state') === 'on') { stop(); return; }
-    write(KEY_STATE, 'on');
-    attempt(true);
-  });
-  range.value = vol;
-  paintRange();
-  range.addEventListener('input', function () {
-    vol = parseInt(range.value, 10) || 0;
-    paintRange();
-    if (ctx && node && want === 'on' && ctx.state === 'running') ramp(level(), 0.03);
-  });
-  range.addEventListener('change', function () { write(KEY_VOL, String(vol)); });
-
-  var revealed = false;
-  function reveal() {
-    if (revealed) return;
-    revealed = true;
-    setTimeout(function () {
-      box.hidden = false;
-      document.documentElement.classList.add('has-snd');
-      void box.offsetWidth; // fuerza el reflow para que la entrada se anime
-      box.classList.add('is-ready');
-    }, Math.max(0, CFG.revealDelay - performance.now()));
-  }
-
-  /* ---------- Arranque: después de cargar la página, sin competir con la tienda ---------- */
-  function boot() {
-    if (want === 'off') { setUi('off'); reveal(); return; }
-    if (saver) { setUi('pending'); reveal(); return; }
-    setTimeout(reveal, 5000); // por si la descarga tarda: igual se muestra el control
-    attempt(false).then(reveal, reveal);
-  }
-  function whenIdle() {
-    if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 3000 });
-    else setTimeout(boot, 1200);
-  }
-  if (document.readyState === 'complete') whenIdle();
-  else window.addEventListener('load', function () { setTimeout(whenIdle, 400); });
-
-  /* API mínima por si se quiere enganchar otro botón (ej. BlackshoutSound.off()). */
-  window.BlackshoutSound = {
-    on: function () { write(KEY_STATE, 'on'); return attempt(true); },
-    off: stop,
-    info: function () {
-      return {
-        state: box.getAttribute('data-state'), ctx: ctx && ctx.state, volume: vol,
-        duration: buffer && buffer.duration, loopEnd: node && node.loopEnd, loop: node && node.loop, ctxTime: ctx && ctx.currentTime
-      };
-    }
-  };
-})();
-</script>
-
-<script>
-/* Cartel de inicio: se abre cuando termina la pantalla de carga. Para sacarlo, borrar este bloque y el <dialog id="promo">. */
-(function () {
-  var d = document.getElementById('promo');
-  if (!d || !d.showModal) return;
-  setTimeout(function () {
-    if (document.querySelector('dialog[open]')) return;
-    d.showModal();
-    document.documentElement.classList.add('lock');
-  }, 1700);
-})();
-</script>
 </body>
 </html>
