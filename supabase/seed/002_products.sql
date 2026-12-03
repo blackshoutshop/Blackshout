@@ -6,6 +6,8 @@
 -- ============================================================================
 
 insert into public.products (id, name, category, collection, color, price, sizes) values
+  ('bs-duo-negra', 'BS DUO TONO', 'remeras', 'monogram', 'Negro / Blanco y rojo', 26000.00, array['S','M','L','XL']),
+  ('bs-duo-blanca', 'BS DUO TONO', 'remeras', 'monogram', 'Blanco / Azul y rojo', 26000.00, array['S','M','L','XL']),
   ('bs-logued', 'BS LOGUED', 'remeras', 'monogram', 'Negro / Blanco', 25000.00, array['S','M','L','XL']),
   ('bs-logued-blanca-negro', 'BS LOGUED', 'remeras', 'monogram', 'Blanco / Negro', 25000.00, array['S','M','L','XL']),
   ('bs-logued-blanca-azul', 'BS LOGUED', 'remeras', 'monogram', 'Blanco / Azul', 25000.00, array['S','M','L','XL']),
