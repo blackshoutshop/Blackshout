@@ -79,7 +79,7 @@
   dlg.setAttribute('aria-labelledby', 'bks3d-name');
   dlg.innerHTML =
     '<div class="bks3d__head"><div><p class="bks3d__name" id="bks3d-name"></p><p class="bks3d__meta"></p></div>' +
-      '<div class="bks3d__actions"><button type="button" data-k="full" aria-label="Pantalla completa">Pantalla completa</button><button type="button" data-k="close">Cerrar</button></div></div>' +
+      '<div class="bks3d__actions"><button type="button" data-k="full" aria-label="Pantalla completa">Ampliar</button><button type="button" data-k="close">Cerrar</button></div></div>' +
     '<div class="bks3d__stage"><div class="bks3d__view"></div><div class="bks3d__msg" role="status"></div>' +
       '<div class="bks3d__zoom"><button type="button" data-k="in" aria-label="Acercar">+</button><button type="button" data-k="out" aria-label="Alejar">&minus;</button></div></div>' +
     '<div class="bks3d__foot"><div class="bks3d__row bks3d__colors" role="group" aria-label="Color"></div>' +
