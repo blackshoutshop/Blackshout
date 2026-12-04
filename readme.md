@@ -76,6 +76,12 @@ Para sumar un color:
 
 El precio se define una vez por diseño. Los links y carritos anteriores (un id por color) siguen funcionando.
 
+## New Arrivals (portada)
+
+Muestra solo lo que tenga `arrival: 'AAAA-MM-DD'` en `BS.products`, lo más nuevo primero. En el producto genera una diapositiva; en una variante, una por color. Para sacarlo de la sección, borrá esa línea (el producto sigue en la tienda). Opcional: `wide` en la variante con una foto apaisada 16:9 para computadora.
+
+Un producto con `price: null` muestra "Precio a confirmar" y se consulta por WhatsApp.
+
 ## Pagos y envíos
 
 - **Pagos**: `BS.config.payments.provider` está en `'none'`. Hoy "Finalizar compra" arma el pedido para copiarlo o enviarlo por WhatsApp. Para cobrar con Mercado Pago hace falta un backend propio que cree la preferencia de pago con tu Access Token (secreto, nunca va en la web) y devuelva `{ init_point }`. Después se cargan `provider: 'mercadopago'` y `checkoutEndpoint` con la URL de ese backend.

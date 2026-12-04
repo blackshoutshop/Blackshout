@@ -639,6 +639,56 @@ dialog.dlg--lb { position: fixed; inset: 0; width: 100%; height: 100%; backgroun
   .js .rv { opacity: 1; transform: none; }
   .faq__a, .faq__a > div { transition: none; }
 }
+/* ---------- New Arrivals: carrusel editorial ---------- */
+.arrivals { --h: clamp(300px, min(41vw, 57svh), 740px); padding-block: clamp(40px, 4.4vw, 72px) clamp(40px, 5vw, 80px); overflow: hidden; }
+.arrivals .sec-head { margin-bottom: clamp(22px, 3vw, 44px); }
+.arr__count { font: 500 11px var(--font-mono); letter-spacing: .2em; color: var(--mute); }
+.arr__stage { position: relative; }
+.arr__track { --pad: max(var(--gut), calc((100% - 1760px) / 2 + var(--gut))); position: relative; display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding-inline: var(--pad); scrollbar-width: none; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.arr__track::-webkit-scrollbar { display: none; }
+.arr__track:focus-visible { outline-offset: -3px; }
+.arr__item { flex: 0 0 84%; min-width: 0; scroll-snap-align: start; transition: opacity .6s var(--ease); }
+.arr__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--carbon); }
+.arr__media picture { display: contents; }
+.arr__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .6s var(--ease), transform 1.2s var(--ease-out); }
+.arr__media .arr__back { opacity: 0; }
+.arr__item.show-back .arr__back { opacity: 1; }
+.arr__views { display: flex; gap: 22px; padding-top: 6px; }
+.arr__views button { min-height: 40px; font: 500 10.5px var(--font-mono); letter-spacing: .18em; color: var(--dim); }
+.arr__views button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.arr__info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; padding-top: 12px; }
+.arr__info .label { margin-bottom: 8px; }
+.arr__name { font: italic 900 clamp(1.35rem, 2.4vw, 2.2rem)/.95 var(--font-display); font-stretch: 112%; text-transform: uppercase; letter-spacing: -.02em; }
+.arr__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
+.arr__btn { display: none; position: absolute; top: calc(var(--h) / 2); z-index: 4; width: 48px; height: 48px; transform: translateY(-50%); place-items: center; border: 1px solid rgba(255,255,255,.4); background: rgba(7,7,7,.6); transition: background .3s, color .3s, opacity .3s; }
+.arr__btn:hover { background: var(--ink); color: var(--bg); }
+.arr__btn:disabled { opacity: 0; pointer-events: none; }
+.arr__btn--prev { left: 12px; } .arr__btn--prev .icon { transform: scaleX(-1); }
+.arr__btn--next { right: 12px; }
+.arr__dots { display: flex; gap: 6px; margin-top: 18px; }
+.arr__dots button { position: relative; width: 44px; height: 2px; background: var(--line-2); transition: background .4s; }
+.arr__dots button::after { content: ""; position: absolute; inset: -18px 0; }
+.arr__dots button[aria-current="true"] { background: var(--ink); }
+.arrivals.is-static .arr__dots, .arrivals.is-static .arr__count, .arrivals.is-static .arr__btn { display: none; }
+@media (min-width: 760px) {
+  .arr__track { gap: 20px; }
+  .arr__item { flex-basis: calc(var(--h) * .8); }
+  .arr__item--wide { flex-basis: calc(var(--h) * 16 / 9); }
+  .arr__media { aspect-ratio: auto; height: var(--h); }
+  .arr__item--wide .arr__back, .arr__item--wide .arr__views { display: none; }
+  .arr__views { display: none; }
+  .arr__info { padding-top: 20px; }
+  .arr__item.is-peek { opacity: .4; }
+  .arr__btn { display: grid; }
+}
+@media (hover: hover) and (min-width: 760px) {
+  .arr__media:hover img { transform: scale(1.025); }
+  .arr__item:not(.arr__item--wide) .arr__media:hover .arr__back { opacity: 1; }
+}
+.pdp__ask { margin-block: 22px 14px; }
+.pdp__ask p { margin-bottom: 14px; color: var(--mute); }
+.pdp__ask .btn { width: 100%; }
+
 /* ---------- Rendimiento en celular ---------- */
 @media (max-width: 959px) {
   .header, html.is-home .header.is-solid { -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -852,6 +902,9 @@ BS.config = {
  *  stock      unidades por talle. 0 = agotado en ese talle.
  *  compareAt  precio anterior (tachado). null si no hay descuento.
  *  isNew      aparece en NEW DROP.
+ *  arrival    fecha 'AAAA-MM-DD': aparece en NEW ARRIVALS (portada), lo más nuevo primero.
+ *             En el producto = una diapositiva; en una variante = una por color.
+ *  wide       (opcional, en la variante) foto apaisada 16:9 para NEW ARRIVALS en compu.
  *  bestSeller aparece en BEST SELLERS.
  *  specs      null = dato pendiente (se muestra "A confirmar" mientras devNotice sea true).
  */
@@ -859,7 +912,7 @@ window.BS = window.BS || {};
 
 BS.categories = [
   { id: 'remeras',    label: 'Remeras',    image: 'img/p-bs-negra-plata.webp' },
-  { id: 'buzos',      label: 'Buzos',      image: null },
+  { id: 'buzos',      label: 'Buzos',      image: 'img/p-buzo-studio-rosa.webp' },
   { id: 'camperas',   label: 'Camperas',   image: null },
   { id: 'pantalones', label: 'Pantalones', image: null },
   { id: 'bermudas',   label: 'Bermudas',   image: null },
@@ -1133,6 +1186,34 @@ BS.products = [
         description: 'Remera blanca con el logotipo Black Shout Studios en azul sobre el pecho y la leyenda ©2026 Based in ARG. Primer drop.'
       }
     ]
+  },
+  /* price: null = precio y talles a confirmar: se muestra "Consultar" y no se puede agregar al carrito.
+   * Al cargar el precio, revisá también los talles (stock) y sumá los sku a Supabase. */
+  {
+    id: 'buzo-bs-studio', name: 'Buzo BS STUDIO', category: 'buzos', collection: null,
+    price: null, compareAt: null,
+    isNew: false, drop: null, bestSeller: false,
+    specs: { fit: null, estampa: null, composicion: null },
+    variants: [
+      {
+        id: 'rosa', sku: 'buzo-studio-rosa', garment: 'Negra', garmentLabel: 'Buzo negro', print: 'Rosa', color: 'Negro / Rosa',
+        swatch: ['#ee5b98'],
+        arrival: '2026-12-04',
+        wide: 'img/p-buzo-studio-rosa-duo.webp',
+        images: ['img/p-buzo-studio-rosa.webp', 'img/p-buzo-studio-rosa-espalda.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Buzo negro con capucha y cierre completo. Logotipo BLACK SHOUT en rosa en el pecho; en la espalda, flor rosa en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
+      },
+      {
+        id: 'celeste', sku: 'buzo-studio-celeste', garment: 'Negra', garmentLabel: 'Buzo negro', print: 'Blanco y celeste', color: 'Negro / Blanco y celeste',
+        swatch: ['#e8e8e8', '#6fa8e8'],
+        arrival: '2026-12-04',
+        wide: 'img/p-buzo-studio-celeste-duo.webp',
+        images: ['img/p-buzo-studio-celeste.webp', 'img/p-buzo-studio-celeste-espalda.webp'],
+        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        description: 'Buzo negro con capucha y cierre completo. Logotipo BLACK SHOUT en blanco en el pecho; en la espalda, flor celeste en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
+      }
+    ]
   }
 ];
 
@@ -1280,8 +1361,8 @@ BS.shippingNote = '';
         return true;
       });
       var order = BS.products.indexOf.bind(BS.products);
-      if (opts.sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
-      else if (opts.sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+      if (opts.sort === 'price-asc') list.sort(function (a, b) { return (a.price == null) - (b.price == null) || a.price - b.price; });
+      else if (opts.sort === 'price-desc') list.sort(function (a, b) { return (a.price == null) - (b.price == null) || b.price - a.price; });
       else list.sort(function (a, b) {
         /* Disponibles primero, agotados al final; dentro, orden del catálogo. */
         var sa = BS.catalog.soldOut(a) ? 1 : 0, sb = BS.catalog.soldOut(b) ? 1 : 0;
@@ -1362,6 +1443,7 @@ BS.shippingNote = '';
     add: function (id, vid, size, qty) {
       var p = byId[id], v = BS.catalog.variant(p, vid); qty = qty || 1;
       if (!p || !v) return { ok: false, msg: 'Producto no encontrado.' };
+      if (p.price == null) return { ok: false, msg: 'Precio a confirmar: consultanos por WhatsApp.' };
       if (BS.sizes.indexOf(size) === -1) return { ok: false, msg: 'Elegí un talle.' };
       var stock = v.stock[size] || 0;
       if (stock === 0) return { ok: false, msg: 'Ese talle está agotado.' };
@@ -1558,6 +1640,7 @@ BS.shippingNote = '';
   }
 
   function price(p, cls) {
+    if (p.price == null) return '<span class="price ' + (cls || '') + '">Precio a confirmar</span>';
     var html = '<span class="price__now">' + esc(BS.money(p.price)) + '</span>';
     if (BS.catalog.discount(p)) html += ' <s class="price__was">' + esc(BS.money(p.compareAt)) + '</s>';
     return '<span class="price ' + (cls || '') + '">' + html + '</span>';
@@ -1592,7 +1675,9 @@ BS.shippingNote = '';
     }).join('');
     var def = p.variants[0], multi = p.variants.length > 1;
     /* Con varios colores no se agrega "a ciegas": primero se elige el color en la ficha. */
-    var quick = multi
+    var quick = p.price == null
+      ? '<div class="card__quick card__quick--link"><a href="#producto-' + esc(p.id) + '">VER PRODUCTO</a></div>'
+      : multi
       ? '<div class="card__quick card__quick--link"><a href="#producto-' + esc(p.id) + '">ELEGÍ TU COLOR</a></div>'
       : '<div class="card__quick" role="group" aria-label="Agregar rápido, elegí el talle">' + BS.sizes.map(function (s) {
         return '<button type="button" data-action="quick-add" data-id="' + esc(p.id) + '" data-variant="' + esc(def.id) + '" data-size="' + esc(s) + '" aria-label="Agregar ' + esc(p.name) + ' talle ' + esc(s) + ' al carrito"' + (BS.catalog.sizeStock(p, s, def) ? '' : ' disabled') + '>' + esc(s) + '</button>';
@@ -1619,7 +1704,7 @@ BS.shippingNote = '';
         '<a class="card__body" href="#producto-' + esc(p.id) + '">' +
           '<div class="card__row"><h3 class="card__name">' + esc(p.name) + '</h3>' + price(p, 'card__price') + '</div>' +
           colorLine +
-          '<ul class="card__sizes" aria-label="Talles">' + sizes + '</ul>' +
+          (p.price == null ? '' : '<ul class="card__sizes" aria-label="Talles">' + sizes + '</ul>') +
           left +
         '</a>' +
       '</article>';
@@ -1687,6 +1772,46 @@ BS.shippingNote = '';
         '<div class="hero__ui"><div class="hero__dots"></div><span class="hero__count" aria-live="polite"></span></div>' +
         '<span class="hero__scroll" aria-hidden="true">SCROLL</span>' +
       '</section>';
+  }
+
+  /* NEW ARRIVALS: sale solo de los productos o colores con "arrival" en el catálogo. */
+  function arrivals() {
+    var list = [];
+    BS.products.forEach(function (p) {
+      if (p.arrival) list.push({ p: p, v: p.variants[0], date: p.arrival });
+      else p.variants.forEach(function (v) { if (v.arrival) list.push({ p: p, v: v, date: v.arrival }); });
+    });
+    if (!list.length) return '';
+    list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+
+    var slides = list.map(function (it, i) {
+      var p = it.p, v = it.v, back = v.images[1];
+      var href = '#producto-' + esc(v.sku), name = p.name + ', ' + v.color;
+      var cat = BS.categories.filter(function (c) { return c.id === p.category; })[0];
+      var load = i ? ' loading="lazy"' : '';
+      return '<article class="arr__item' + (v.wide ? ' arr__item--wide' : '') + '" aria-label="' + esc(name) + '">' +
+        '<a class="arr__media" href="' + href + '" tabindex="-1" aria-hidden="true">' +
+          '<picture>' + (v.wide ? '<source media="(min-width: 760px)" srcset="' + esc(v.wide) + '">' : '') +
+            '<img src="' + esc(v.images[0]) + '" alt="' + esc(name) + '" decoding="async" draggable="false"' + load + '></picture>' +
+          (back ? '<picture class="arr__backpic">' + (v.wide ? '<source media="(min-width: 760px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw=">' : '') +
+            '<img class="arr__back" src="' + esc(back) + '" alt="" loading="lazy" decoding="async" draggable="false"></picture>' : '') +
+        '</a>' +
+        (back ? '<div class="arr__views" role="group" aria-label="Vista"><button type="button" data-view="front" aria-pressed="true">FRENTE</button><button type="button" data-view="back" aria-pressed="false">ESPALDA</button></div>' : '') +
+        '<div class="arr__info">' +
+          '<div><p class="label">' + esc(cat ? cat.label : p.category) + ' · ' + esc(v.color) + '</p><h3 class="arr__name">' + esc(p.name) + '</h3></div>' +
+          '<div class="arr__buy">' + ui.price(p) + '<a class="link-arrow" href="' + href + '" aria-label="Ver producto: ' + esc(name) + '">VER PRODUCTO ' + ui.icon('arrow') + '</a></div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    return '<section class="arrivals" aria-labelledby="arr-title" aria-roledescription="carrusel">' +
+      '<header class="wrap sec-head"><div><p class="label">NUEVOS LANZAMIENTOS</p><h2 class="h2" id="arr-title">NEW ARRIVALS</h2></div><span class="arr__count" aria-live="polite"></span></header>' +
+      '<div class="arr__stage rv"><div class="arr__track" tabindex="0">' + slides + '</div>' +
+        '<button type="button" class="arr__btn arr__btn--prev" aria-label="Anterior">' + ui.icon('arrow') + '</button>' +
+        '<button type="button" class="arr__btn arr__btn--next" aria-label="Siguiente">' + ui.icon('arrow') + '</button>' +
+      '</div>' +
+      '<div class="wrap"><div class="arr__dots"></div></div>' +
+    '</section>';
   }
 
   function marquee() {
@@ -1760,7 +1885,7 @@ BS.shippingNote = '';
     var k = 0, nn = function () { k++; return k < 10 ? '0' + k : String(k); };
 
     var html = '' +
-      hero() + marquee() +
+      hero() + arrivals() + marquee() +
 
       '<section class="wrap sec" id="sec-new">' +
         ui.sectionHead('LANZAMIENTOS', 'NEW DROP 003', '#new-drop', 'VER TODO (' + all.length + ')', nn()) +
@@ -1904,7 +2029,7 @@ BS.shippingNote = '';
 
   /* Texto del color elegido, junto a los círculos. */
   function variantName(v) {
-    return '<b>' + esc(v.print) + '</b><span>Remera ' + esc(v.garment.toLowerCase()) + '</span>';
+    return '<b>' + esc(v.print) + '</b><span>' + esc(v.garmentLabel || 'Remera ' + v.garment.toLowerCase()) + '</span>';
   }
 
   /* Círculos de color, agrupados por color de remera cuando el diseño viene en más de uno. */
@@ -1921,7 +2046,7 @@ BS.shippingNote = '';
         return '<div class="swatches__group">' +
           (groups.length > 1 ? '<span class="swatches__garment">' + esc(g.garment) + '</span>' : '') +
           '<div class="swatches__row">' + g.list.map(function (v) {
-            var label = 'Estampa ' + v.print + ', remera ' + v.garment.toLowerCase();
+            var label = 'Estampa ' + v.print + ', ' + (v.garmentLabel || 'remera ' + v.garment).toLowerCase();
             return '<button type="button" class="swatch" data-action="variant" data-variant="' + esc(v.id) + '" aria-pressed="' + (v === selected) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '" style="' + ui.swatchStyle(v) + '"><span></span></button>';
           }).join('') + '</div></div>';
       }).join('') +
@@ -1935,6 +2060,14 @@ BS.shippingNote = '';
       return '<button type="button" class="size" data-action="size" data-size="' + esc(s) + '" aria-pressed="' + (s === selected && !!st) + '"' + (st ? '' : ' disabled') + '>' +
         esc(s) + (st && st <= 3 ? '<span class="size__left">' + st + '</span>' : '') + '</button>';
     }).join('');
+  }
+
+  /* Producto sin precio cargado: se consulta por WhatsApp. */
+  function askUrl(p, v) {
+    return 'https://wa.me/' + cfg.contact.whatsapp + '?text=' + encodeURIComponent('Hola BLACKSHOUT, quiero consultar precio y talles de: ' + p.name + ' (' + v.color + ').');
+  }
+  function askBox(p, v) {
+    return '<div class="pdp__ask"><p>Precio y talles a confirmar.</p><a class="btn btn--solid" id="pdp-ask" href="' + esc(askUrl(p, v)) + '" target="_blank" rel="noopener">CONSULTAR POR WHATSAPP</a></div>';
   }
 
   function product(key) {
@@ -1970,6 +2103,7 @@ BS.shippingNote = '';
             '<div class="pdp__price">' + ui.price(p) + '</div>' +
             '<p class="pdp__color label">COLOR · <b id="pdp-color">' + esc(v.color.toUpperCase()) + '</b></p>' +
             (p.specs && (p.specs.fit || p.specs.composicion) ? '<p class="pdp__fit label">' + [p.specs.fit, p.specs.composicion].filter(Boolean).map(function (t) { return '<b>' + esc(t).toUpperCase() + '</b>'; }).join(' · ') + '</p>' : '') +
+            (p.price == null ? askBox(p, v) :
             '<div class="pdp__sizes">' +
               '<div class="pdp__row"><span class="label">TALLE</span>' +
                 (cfg.showSizeGuide ? '<button class="linkbtn" type="button" data-action="size-guide" data-cat="' + esc(p.category) + '">Guía de talles</button>' : '') + '</div>' +
@@ -1984,7 +2118,7 @@ BS.shippingNote = '';
               '</div>' +
               '<button class="btn btn--solid btn--wide" type="button" data-action="add"' + (out ? ' disabled' : '') + '>' + (out ? 'AGOTADO' : 'ADD TO CART') + '</button>' +
             '</div>' +
-            '<p class="pdp__order"><strong>HECHO POR PEDIDO.</strong> Al finalizar la compra se abre WhatsApp para coordinar con nosotros el pago y el envío.</p>' +
+            '<p class="pdp__order"><strong>HECHO POR PEDIDO.</strong> Al finalizar la compra se abre WhatsApp para coordinar con nosotros el pago y el envío.</p>') +
             '<details class="acc" open><summary>Descripción</summary><p id="pdp-desc">' + esc(v.description) + '</p></details>' +
             '<details class="acc"><summary>Composición y características</summary><dl class="specs">' +
               spec('Fit', p.specs && p.specs.fit) +
@@ -1999,8 +2133,9 @@ BS.shippingNote = '';
         '<section class="sec related" aria-labelledby="rel-title"><header class="sec-head rv"><div><p class="label">COMPLETÁ EL LOOK</p><h2 class="h2" id="rel-title">RELATED</h2></div></header>' +
           ui.grid(BS.catalog.related(p, 4)) + '</section>' +
       '</article>' +
+      (p.price == null ? '' :
       '<div class="buybar" aria-hidden="true"><div class="buybar__info"><span class="buybar__name">' + esc(p.name) + '</span><span class="buybar__variant" id="pdp-bar-color">' + esc(v.color) + '</span>' + ui.price(p) + '</div>' +
-        '<button class="btn btn--solid" type="button" tabindex="-1" data-action="add"' + (out ? ' disabled' : '') + '>' + (out ? 'AGOTADO' : 'ADD TO CART') + '</button></div>';
+        '<button class="btn btn--solid" type="button" tabindex="-1" data-action="add"' + (out ? ' disabled' : '') + '>' + (out ? 'AGOTADO' : 'ADD TO CART') + '</button></div>');
 
     var origin = (cfg.siteUrl || '').replace(/\/$/, '');
     var imgAbs = function (s) { return origin ? origin + '/' + s : s; };
@@ -2008,7 +2143,7 @@ BS.shippingNote = '';
       '@context': 'https://schema.org', '@type': 'Product',
       name: p.name, description: v.description, color: v.color,
       image: v.images.map(imgAbs), brand: { '@type': 'Brand', name: NAME },
-      offers: {
+      offers: p.price == null ? undefined : {
         '@type': 'Offer', priceCurrency: cfg.currency, price: p.price,
         availability: out ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
         url: origin ? origin + '/#producto-' + p.id : undefined
@@ -2071,7 +2206,7 @@ BS.shippingNote = '';
     };
   }
 
-  BS.pdpParts = { gallery: gallery, variantName: variantName, sizeButtons: sizeButtons };
+  BS.pdpParts = { askUrl: askUrl, gallery: gallery, variantName: variantName, sizeButtons: sizeButtons };
   BS.views = { home: home, about: about, shop: shop, category: category, collections: collections, collection: collection, product: product, info: info, listing: listing, shopState: shopState, LISTS: LISTS, pending: pending };
 })();
 
@@ -2397,8 +2532,10 @@ BS.shippingNote = '';
     $('#pdp-variant-name').innerHTML = parts.variantName(v);
     $('#pdp-color').textContent = v.color.toUpperCase();
     $('#pdp-spec-color').textContent = v.color;
-    $('#pdp-bar-color').textContent = v.color;
+    if ($('#pdp-bar-color')) $('#pdp-bar-color').textContent = v.color;
+    if ($('#pdp-ask')) $('#pdp-ask').href = parts.askUrl(p, v);
     $('#pdp-desc').textContent = v.description;
+    if (p.price == null) { try { history.replaceState(history.state, '', '#producto-' + v.sku); } catch (e) { /* sin historial */ } return; }
     $('.sizes').innerHTML = parts.sizeButtons(p, v, size);
     var out = !BS.sizes.some(function (s) { return BS.catalog.sizeStock(p, s, v); });
     $$('[data-action="add"]').forEach(function (b) { b.disabled = out; b.textContent = out ? 'AGOTADO' : 'ADD TO CART'; });
@@ -2676,6 +2813,85 @@ BS.shippingNote = '';
 
   function scan() { var h = document.querySelector('.hero'); if (h) setup(h); }
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  scan();
+})();
+
+/* ================= Carrusel NEW ARRIVALS ================= */
+(function () {
+  function two(n) { return (n < 10 ? '0' : '') + n; }
+
+  function setup(sec) {
+    if (sec.getAttribute('data-ready')) return;
+    sec.setAttribute('data-ready', '1');
+    var track = sec.querySelector('.arr__track');
+    var items = Array.prototype.slice.call(track.children);
+    var dotsBox = sec.querySelector('.arr__dots'), count = sec.querySelector('.arr__count');
+    var prev = sec.querySelector('.arr__btn--prev'), next = sec.querySelector('.arr__btn--next');
+    var points = [], current = 0, ticking = false;
+
+    /* Posiciones reales de frenado (las últimas fotos pueden compartir la misma). */
+    function measure() {
+      var max = track.scrollWidth - track.clientWidth;
+      points = [];
+      items.forEach(function (el) {
+        var x = Math.max(0, Math.min(max, el.offsetLeft - items[0].offsetLeft));
+        if (!points.length || x - points[points.length - 1] > 4) points.push(x);
+      });
+      dotsBox.innerHTML = '';
+      points.forEach(function (x, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Ir al lanzamiento ' + (i + 1));
+        b.addEventListener('click', function () { go(i); });
+        dotsBox.appendChild(b);
+      });
+      sec.classList.toggle('is-static', points.length < 2);
+      mark();
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(points.length - 1, i));
+      track.scrollTo({ left: points[i], behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    function mark() {
+      ticking = false;
+      var x = track.scrollLeft, best = 0;
+      points.forEach(function (p, i) { if (Math.abs(p - x) < Math.abs(points[best] - x)) best = i; });
+      current = best;
+      Array.prototype.forEach.call(dotsBox.children, function (d, i) { d.setAttribute('aria-current', String(i === best)); });
+      count.textContent = two(best + 1) + ' / ' + two(points.length);
+      prev.disabled = best === 0;
+      next.disabled = best >= points.length - 1;
+      var box = track.getBoundingClientRect();
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        el.classList.toggle('is-peek', Math.min(r.right, box.right) - Math.max(r.left, box.left) < r.width * .75);
+      });
+    }
+
+    track.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }, { passive: true });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+    prev.addEventListener('click', function () { go(current - 1); });
+    next.addEventListener('click', function () { go(current + 1); });
+    track.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-view]') : null;
+      if (!b) return;
+      var item = b.closest('.arr__item'), back = b.getAttribute('data-view') === 'back';
+      item.classList.toggle('show-back', back);
+      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+    function onResize() {
+      if (!sec.isConnected) { window.removeEventListener('resize', onResize); return; }
+      measure();
+    }
+    window.addEventListener('resize', onResize);
+    measure();
+  }
+
+  function scan() { var s = document.querySelector('.arrivals'); if (s) setup(s); }
+  new MutationObserver(scan).observe(document.getElementById('app'), { childList: true });
   scan();
 })();
 
