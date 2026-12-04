@@ -16,6 +16,7 @@
    * punto = [x, y, z] relativo al tamaño de la prenda (0 = centro, 0.5 = borde).
    */
   var MODELOS = {
+    'bs-logued': 'modelos/bs-logued.glb'
   };
 
   /* false = el botón aparece solo en las prendas que ya tienen modelo. */
@@ -78,7 +79,7 @@
       '<div class="bks3d__zoom"><button type="button" data-k="in" aria-label="Acercar">+</button><button type="button" data-k="out" aria-label="Alejar">&minus;</button></div></div>' +
     '<div class="bks3d__foot"><div class="bks3d__row bks3d__colors" role="group" aria-label="Color"></div>' +
       '<div class="bks3d__row bks3d__views" role="group" aria-label="Vistas"></div>' +
-      '<div class="bks3d__row bks3d__reset"><button type="button" data-k="reset">Restablecer</button></div>' +
+      '<div class="bks3d__row bks3d__reset"><button type="button" data-k="anim">Pausar movimiento</button><button type="button" data-k="reset">Restablecer</button></div>' +
       '<p class="bks3d__hint">Arrastrá para girar · Pellizcá o usá la rueda para zoom · Dos dedos o botón derecho para mover</p></div>';
   D.body.appendChild(dlg);
 
@@ -122,7 +123,7 @@
 
   function show(v) {
     var t = ++ticket, m = entry(v.sku);
-    box.textContent = ''; viewer = null; controls(false);
+    box.textContent = ''; viewer = null; controls(false); q('[data-k=anim]').textContent = 'Pausar movimiento';
     q('.bks3d__meta').textContent = [v.color, product.specs && product.specs.fit].filter(Boolean).join(' · ');
     press(q('.bks3d__colors'), v.id);
     if (!m) { say('Próximamente', 'La inspección 3D de esta prenda todavía no está disponible.'); return; }
@@ -135,7 +136,7 @@
         'environment-image': 'neutral', 'tone-mapping': 'commerce', exposure: '1',
         'shadow-intensity': '1', 'shadow-softness': '0.9', 'camera-orbit': '0deg 90deg 105%',
         'min-camera-orbit': 'auto 0deg 20%', 'max-camera-orbit': 'auto 180deg 180%',
-        'min-field-of-view': '12deg', 'interaction-prompt': 'none'
+        'min-field-of-view': '12deg', 'interaction-prompt': 'none', autoplay: ''
       };
       Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
       el.addEventListener('load', function () { if (t === ticket) { say(); controls(true); press(q('.bks3d__views'), 'frente'); } });
@@ -191,6 +192,12 @@
     else if (k === 'color') pick(BS.catalog.variant(product, key));
     else if (k === 'view') view(key);
     else if (k === 'reset') view('frente');
+    else if (k === 'anim') {
+      if (!viewer) return;
+      var stop = b.textContent === 'Pausar movimiento';
+      if (stop) viewer.pause(); else viewer.play();
+      b.textContent = stop ? 'Activar movimiento' : 'Pausar movimiento';
+    }
     else if (viewer) viewer.zoom(k === 'in' ? 2 : -2);
   });
 
