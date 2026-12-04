@@ -43,19 +43,19 @@
     '.bks3d-btn:hover,.bks3d-btn:focus-visible{border-color:rgba(255,255,255,.7);letter-spacing:.27em}' +
     '.bks3d-btn:hover::after,.bks3d-btn:focus-visible::after,.bks3d-btn:active::after{transform:none}' +
     '.bks3d-btn:active{transform:scale(.985)}' +
-    '.bks3d{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#f1f0ec;background:radial-gradient(ellipse at 50% 42%,#2a2a2c 0,#121213 48%,#060606 100%);overflow:hidden}' +
+    '.bks3d{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#0a0a0a;background:radial-gradient(ellipse at 50% 42%,#fff 0,#fbfbfa 55%,#ececea 100%);overflow:hidden}' +
     '.bks3d[open]{display:flex;flex-direction:column;animation:bks3d-in .45s var(--ease-out)}' +
     '@keyframes bks3d-in{from{opacity:0}}' +
     '.bks3d__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 10px}' +
     '.bks3d__name{font:900 italic 18px/1.1 var(--font-display);text-transform:uppercase}' +
-    '.bks3d__meta{margin-top:5px;font:500 10px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}' +
-    '.bks3d button{font:500 10.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#f1f0ec;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);min-height:44px;min-width:44px;flex-shrink:0;padding:0 14px;cursor:pointer;white-space:nowrap;transition:border-color .3s,background .3s,color .3s}' +
-    '.bks3d button:hover{border-color:#fff}' +
-    '.bks3d button[aria-pressed="true"]{background:#f1f0ec;color:#070707}' +
+    '.bks3d__meta{margin-top:5px;font:500 10px/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#55555a}' +
+    '.bks3d button{font:500 10.5px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:#000;border:1px solid #000;min-height:44px;min-width:44px;flex-shrink:0;padding:0 14px;cursor:pointer;white-space:nowrap;transition:border-color .3s,background .3s,color .3s}' +
+    '.bks3d button:hover{background:#222}' +
+    '.bks3d button[aria-pressed="true"]{background:#fff;color:#000}' +
     '.bks3d__stage{position:relative;flex:1;min-height:0}' +
-    '.bks3d model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#f1f0ec;--progress-bar-height:1px}' +
-    '.bks3d__msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;pointer-events:none;font:500 11px/1.7 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}' +
-    '.bks3d__msg b{font:900 italic clamp(1.6rem,7vw,3rem)/1 var(--font-display);letter-spacing:0;color:#f1f0ec}' +
+    '.bks3d model-viewer{width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#000;--progress-bar-height:1px}' +
+    '.bks3d__msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;pointer-events:none;font:500 11px/1.7 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:#55555a}' +
+    '.bks3d__msg b{font:900 italic clamp(1.6rem,7vw,3rem)/1 var(--font-display);letter-spacing:0;color:#0a0a0a}' +
     '.bks3d__msg:empty,.bks3d [hidden]{display:none}' +
     '.bks3d__zoom{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}' +
     '.bks3d__foot{display:flex;flex-direction:column;gap:8px;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px))}' +
@@ -133,7 +133,7 @@
       var el = D.createElement('model-viewer');
       var attrs = {
         alt: product.name + ', ' + v.color + ', modelo 3D', 'camera-controls': '', 'touch-action': 'none',
-        'environment-image': 'neutral', 'tone-mapping': 'commerce', exposure: '1',
+        'environment-image': 'neutral', 'tone-mapping': 'commerce', exposure: '1.15',
         'shadow-intensity': '1', 'shadow-softness': '0.9', 'camera-orbit': '0deg 90deg 105%',
         'min-camera-orbit': 'auto 0deg 20%', 'max-camera-orbit': 'auto 180deg 180%',
         'min-field-of-view': '12deg', 'interaction-prompt': 'none', autoplay: ''
