@@ -912,8 +912,8 @@ window.BS = window.BS || {};
 
 BS.categories = [
   { id: 'remeras',    label: 'Remeras',    image: 'img/p-bs-negra-plata.webp' },
-  { id: 'buzos',      label: 'Buzos',      image: 'img/p-buzo-studio-rosa.webp' },
-  { id: 'camperas',   label: 'Camperas',   image: null },
+  { id: 'buzos',      label: 'Buzos',      image: null },
+  { id: 'camperas',   label: 'Camperas',   image: 'img/p-campera-studio-rosa.webp' },
   { id: 'pantalones', label: 'Pantalones', image: null },
   { id: 'bermudas',   label: 'Bermudas',   image: null },
   { id: 'accesorios', label: 'Accesorios', image: null }
@@ -1190,28 +1190,28 @@ BS.products = [
   /* price: null = precio y talles a confirmar: se muestra "Consultar" y no se puede agregar al carrito.
    * Al cargar el precio, revisá también los talles (stock) y sumá los sku a Supabase. */
   {
-    id: 'buzo-bs-studio', name: 'Buzo BS STUDIO', category: 'buzos', collection: null,
+    id: 'campera-bs-studio', name: 'Campera BS STUDIO', category: 'camperas', collection: null,
     price: null, compareAt: null,
     isNew: false, drop: null, bestSeller: false,
     specs: { fit: null, estampa: null, composicion: null },
     variants: [
       {
-        id: 'rosa', sku: 'buzo-studio-rosa', garment: 'Negra', garmentLabel: 'Buzo negro', print: 'Rosa', color: 'Negro / Rosa',
+        id: 'rosa', sku: 'campera-studio-rosa', garment: 'Negra', garmentLabel: 'Campera negra', print: 'Rosa', color: 'Negro / Rosa',
         swatch: ['#ee5b98'],
         arrival: '2026-12-04',
-        wide: 'img/p-buzo-studio-rosa-duo.webp',
-        images: ['img/p-buzo-studio-rosa.webp', 'img/p-buzo-studio-rosa-espalda.webp'],
+        wide: 'img/p-campera-studio-rosa-duo.webp',
+        images: ['img/p-campera-studio-rosa.webp', 'img/p-campera-studio-rosa-espalda.webp'],
         stock: { S: 99, M: 99, L: 99, XL: 99 },
-        description: 'Buzo negro con capucha y cierre completo. Logotipo BLACK SHOUT en rosa en el pecho; en la espalda, flor rosa en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
+        description: 'Campera negra con capucha y cierre completo. Logotipo BLACK SHOUT en rosa en el pecho; en la espalda, flor rosa en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
       },
       {
-        id: 'celeste', sku: 'buzo-studio-celeste', garment: 'Negra', garmentLabel: 'Buzo negro', print: 'Blanco y celeste', color: 'Negro / Blanco y celeste',
+        id: 'celeste', sku: 'campera-studio-celeste', garment: 'Negra', garmentLabel: 'Campera negra', print: 'Blanco y celeste', color: 'Negro / Blanco y celeste',
         swatch: ['#e8e8e8', '#6fa8e8'],
         arrival: '2026-12-04',
-        wide: 'img/p-buzo-studio-celeste-duo.webp',
-        images: ['img/p-buzo-studio-celeste.webp', 'img/p-buzo-studio-celeste-espalda.webp'],
+        wide: 'img/p-campera-studio-celeste-duo.webp',
+        images: ['img/p-campera-studio-celeste.webp', 'img/p-campera-studio-celeste-espalda.webp'],
         stock: { S: 99, M: 99, L: 99, XL: 99 },
-        description: 'Buzo negro con capucha y cierre completo. Logotipo BLACK SHOUT en blanco en el pecho; en la espalda, flor celeste en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
+        description: 'Campera negra con capucha y cierre completo. Logotipo BLACK SHOUT en blanco en el pecho; en la espalda, flor celeste en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
       }
     ]
   }
