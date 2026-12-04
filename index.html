@@ -1187,13 +1187,14 @@ BS.products = [
       }
     ]
   },
-  /* price: null = precio y talles a confirmar: se muestra "Consultar" y no se puede agregar al carrito.
-   * Al cargar el precio, revisá también los talles (stock) y sumá los sku a Supabase. */
+  /* sizes: talles que se ofrecen en este producto (si no está, S a XL).
+   * price: null = a confirmar: se consulta por WhatsApp y no se agrega al carrito. */
   {
     id: 'campera-bs-studio', name: 'Campera BS STUDIO', category: 'camperas', collection: null,
-    price: null, compareAt: null,
+    price: 40000, compareAt: null,
+    sizes: ['S', 'M', 'L'],
     isNew: false, drop: null, bestSeller: false,
-    specs: { fit: null, estampa: null, composicion: null },
+    specs: { fit: 'CAMPERA BOXY FIT', estampa: null, composicion: 'Frisa' },
     variants: [
       {
         id: 'rosa', sku: 'campera-studio-rosa', garment: 'Negra', garmentLabel: 'Campera negra', print: 'Rosa', color: 'Negro / Rosa',
@@ -1201,7 +1202,7 @@ BS.products = [
         arrival: '2026-12-04',
         wide: 'img/p-campera-studio-rosa-duo.webp',
         images: ['img/p-campera-studio-rosa.webp', 'img/p-campera-studio-rosa-espalda.webp'],
-        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        stock: { S: 99, M: 99, L: 99 },
         description: 'Campera negra con capucha y cierre completo. Logotipo BLACK SHOUT en rosa en el pecho; en la espalda, flor rosa en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
       },
       {
@@ -1210,7 +1211,7 @@ BS.products = [
         arrival: '2026-12-04',
         wide: 'img/p-campera-studio-celeste-duo.webp',
         images: ['img/p-campera-studio-celeste.webp', 'img/p-campera-studio-celeste-espalda.webp'],
-        stock: { S: 99, M: 99, L: 99, XL: 99 },
+        stock: { S: 99, M: 99, L: 99 },
         description: 'Campera negra con capucha y cierre completo. Logotipo BLACK SHOUT en blanco en el pecho; en la espalda, flor celeste en semitono con BS STUDIO, Made in ARG, World Wide y Since 2026.'
       }
     ]
@@ -1670,7 +1671,7 @@ BS.shippingNote = '';
     opts = opts || {};
     var out = BS.catalog.soldOut(p);
     var num = pad(BS.products.indexOf(p) + 1);
-    var sizes = BS.sizes.map(function (s) {
+    var sizes = (p.sizes || BS.sizes).map(function (s) {
       return '<li class="' + (BS.catalog.sizeStock(p, s) ? '' : 'is-off') + '">' + esc(s) + '</li>';
     }).join('');
     var def = p.variants[0], multi = p.variants.length > 1;
@@ -1679,7 +1680,7 @@ BS.shippingNote = '';
       ? '<div class="card__quick card__quick--link"><a href="#producto-' + esc(p.id) + '">VER PRODUCTO</a></div>'
       : multi
       ? '<div class="card__quick card__quick--link"><a href="#producto-' + esc(p.id) + '">ELEGÍ TU COLOR</a></div>'
-      : '<div class="card__quick" role="group" aria-label="Agregar rápido, elegí el talle">' + BS.sizes.map(function (s) {
+      : '<div class="card__quick" role="group" aria-label="Agregar rápido, elegí el talle">' + (p.sizes || BS.sizes).map(function (s) {
         return '<button type="button" data-action="quick-add" data-id="' + esc(p.id) + '" data-variant="' + esc(def.id) + '" data-size="' + esc(s) + '" aria-label="Agregar ' + esc(p.name) + ' talle ' + esc(s) + ' al carrito"' + (BS.catalog.sizeStock(p, s, def) ? '' : ' disabled') + '>' + esc(s) + '</button>';
       }).join('') + '</div>';
     var hover = def.images[1] || (multi ? p.variants[1].images[0] : '');
@@ -2055,7 +2056,7 @@ BS.shippingNote = '';
   }
 
   function sizeButtons(p, v, selected) {
-    return BS.sizes.map(function (s) {
+    return (p.sizes || BS.sizes).map(function (s) {
       var st = BS.catalog.sizeStock(p, s, v);
       return '<button type="button" class="size" data-action="size" data-size="' + esc(s) + '" aria-pressed="' + (s === selected && !!st) + '"' + (st ? '' : ' disabled') + '>' +
         esc(s) + (st && st <= 3 ? '<span class="size__left">' + st + '</span>' : '') + '</button>';
