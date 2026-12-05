@@ -29,7 +29,6 @@ insert into public.products (id, name, category, collection, color, price, sizes
   ('ss-crema-rosa', 'Secret Society Company Tee Crema', 'remeras', 'secret-society', 'Crema / Rosa', 25000.00, array['S','M','L','XL']),
   ('studios-blanca', 'Black Shout Studios Tee Blanca', 'remeras', 'worldwide', 'Blanco / Azul', 25000.00, array['S','M','L','XL']),
   ('studios-negra', 'Black Shout Studios Tee Negra', 'remeras', 'worldwide', 'Negro / Blanco', 25000.00, array['S','M','L','XL']),
-  ('campera-studio-rosa', 'Campera BS STUDIO', 'camperas', null, 'Negro / Rosa', 40000.00, array['S','M','L']),
   ('campera-studio-celeste', 'Campera BS STUDIO', 'camperas', null, 'Negro / Blanco y celeste', 40000.00, array['S','M','L'])
 on conflict (id) do update set
   name = excluded.name,
