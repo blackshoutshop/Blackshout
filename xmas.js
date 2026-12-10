@@ -172,6 +172,81 @@
     W.addEventListener('load', fijarTop);
     if (hdr && W.ResizeObserver) new ResizeObserver(fijarTop).observe(hdr);
 
+    /* ============ CRONÓMETRO A NAVIDAD (arriba de todo, dentro del header) ============ */
+    (function () {
+      if (!hdr || D.getElementById('xm-count')) return;
+      var anio = new Date().getFullYear();
+      var meta = Date.parse(anio + '-12-25T00:00:00-03:00');   // hora de Argentina
+      var el = D.createElement('div');
+      el.id = 'xm-count'; el.className = 'xm-count';
+      el.setAttribute('role', 'timer');
+      el.setAttribute('aria-label', 'Cuenta regresiva para Navidad');
+      el.innerHTML =
+        '<span class="xm-count__lbl"><i>✦ Ofertas y regalos ✦</i><b>Faltan para Navidad</b></span>' +
+        '<span class="xm-count__cells">' +
+          '<span class="xm-count__c"><b data-u="d">00</b><small>días</small></span><em>:</em>' +
+          '<span class="xm-count__c"><b data-u="h">00</b><small>horas</small></span><em>:</em>' +
+          '<span class="xm-count__c"><b data-u="m">00</b><small>min</small></span><em>:</em>' +
+          '<span class="xm-count__c xm-count__c--s"><b data-u="s">00</b><small>seg</small></span>' +
+        '</span>' +
+        '<span class="xm-count__done">¡Feliz Navidad de parte de BLACKSHOUT!</span>';
+      hdr.insertBefore(el, hdr.firstChild);
+      var q = {};
+      ['d', 'h', 'm', 's'].forEach(function (u) { q[u] = el.querySelector('[data-u="' + u + '"]'); });
+      function p(n) { return n < 10 ? '0' + n : String(n); }
+      var timer = 0;
+      function tick() {
+        var ms = meta - Date.now();
+        if (isNaN(ms) || ms <= 0) { el.classList.add('is-done'); if (timer) clearInterval(timer); return; }
+        var s = Math.floor(ms / 1000);
+        q.d.textContent = p(Math.floor(s / 86400));
+        q.h.textContent = p(Math.floor(s % 86400 / 3600));
+        q.m.textContent = p(Math.floor(s % 3600 / 60));
+        q.s.textContent = p(s % 60);
+      }
+      tick(); timer = setInterval(tick, 250);
+    })();
+
+    /* ============ GUIRNALDAS EN LAS ESQUINAS DE LAS FOTOS ============ */
+    (function () {
+      function corner(mirror) {
+        var g =
+          '<path d="M0 6Q70 40 140 8" fill="none" stroke="#0f3a20" stroke-width="10" stroke-linecap="round"/>' +
+          '<path d="M0 6Q70 40 140 8" fill="none" stroke="#2a8a47" stroke-width="7" stroke-linecap="round" stroke-dasharray="1.6 2.6"/>' +
+          '<path d="M0 5Q70 38 140 6" fill="none" stroke="#6fcf8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>' +
+          '<path d="M5-2Q34 56 6 112" fill="none" stroke="#0f3a20" stroke-width="10" stroke-linecap="round"/>' +
+          '<path d="M5-2Q34 56 6 112" fill="none" stroke="#2a8a47" stroke-width="7" stroke-linecap="round" stroke-dasharray="1.6 2.6"/>' +
+          '<path d="M4-2Q32 56 5 112" fill="none" stroke="#6fcf8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 5"/>' +
+          '<circle cx="35" cy="19" r="8" fill="#ffd24a" fill-opacity=".28"/><circle cx="35" cy="19" r="3.4" fill="#ffd24a"/>' +
+          '<circle cx="70" cy="23.5" r="5.2" fill="#d8232a"/><circle cx="68.4" cy="21.8" r="1.4" fill="#fff" fill-opacity=".8"/>' +
+          '<circle cx="105" cy="20" r="8" fill="#ffd24a" fill-opacity=".28"/><circle cx="105" cy="20" r="3.4" fill="#ffd24a"/>' +
+          '<circle cx="16" cy="27" r="5.2" fill="#d8232a"/><circle cx="14.4" cy="25.4" r="1.4" fill="#fff" fill-opacity=".8"/>' +
+          '<circle cx="20" cy="55.5" r="8" fill="#ffd24a" fill-opacity=".28"/><circle cx="20" cy="55.5" r="3.4" fill="#ffd24a"/>' +
+          '<circle cx="16.4" cy="84" r="5.2" fill="#e8b830"/><circle cx="14.8" cy="82.4" r="1.4" fill="#fff" fill-opacity=".8"/>' +
+          '<circle cx="52" cy="22" r="2.2" fill="#d8232a"/><circle cx="55" cy="21" r="2.2" fill="#d8232a"/><circle cx="87" cy="23" r="2.2" fill="#d8232a"/><circle cx="18" cy="70" r="2.2" fill="#d8232a"/>' +
+          '<path d="M9 12C-2 2-2 24 9 12Z" fill="#c4161c"/><path d="M9 12C20 2 20 24 9 12Z" fill="#e0262d"/><circle cx="9" cy="12" r="3.2" fill="#8f0f14"/>';
+        if (mirror) g = '<g transform="translate(140 0) scale(-1 1)">' + g + '</g>';
+        return uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 112">' + g + '</svg>');
+      }
+      root.style.setProperty('--xm-corner-l', corner(false));
+      root.style.setProperty('--xm-corner-r', corner(true));
+
+      var SEL = '.card__media, .pdp__shot, .coll';
+      function poner() {
+        var list = D.querySelectorAll(SEL);
+        for (var i = 0; i < list.length; i++) {
+          var n = list[i];
+          if (n.querySelector(':scope > .xm-corner')) continue;
+          var c = D.createElement('i');
+          c.className = 'xm-corner'; c.setAttribute('aria-hidden', 'true');
+          n.appendChild(c);
+        }
+      }
+      var pend2 = 0;
+      poner();
+      if (W.MutationObserver) new MutationObserver(function () { if (!pend2) pend2 = W.requestAnimationFrame(function () { pend2 = 0; poner(); }); }).observe(D.body, { childList: true, subtree: true });
+    })();
+
     /* ============ CINTA "SE VIENE LA NAVIDAD" (debajo de la portada, solo home) ============ */
     function mensajes() {
       var n = new Date(), y = n.getFullYear();

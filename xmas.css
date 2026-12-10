@@ -101,3 +101,55 @@ html.xm-on .header.is-hidden::after { display: none !important; }
   .xm-g--a, .xm-g--b { animation: none; opacity: .85; }
   .xm-snow { display: none; }
 }
+
+
+/* ---------- Cronómetro a Navidad: primera franja del header ---------- */
+.xm-count {
+  position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 6px 26px; padding: 9px max(16px, env(safe-area-inset-left, 0px)); color: #120600; text-align: center;
+  background: linear-gradient(100deg, #ff3b1f 0%, #ff6a2b 35%, #ffb02b 60%, #ff6a2b 80%, #ff3b1f 100%);
+  background-size: 220% 100%; animation: xmCountBg 7s linear infinite;
+  border-bottom: 2px solid #0a0a0b;
+}
+.xm-count::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .42) 50%, transparent 65%);
+  transform: translateX(-100%); animation: xmCountShine 3.6s ease-in-out infinite;
+}
+@keyframes xmCountBg { to { background-position: -220% 0; } }
+@keyframes xmCountShine { 0% { transform: translateX(-100%); } 55%, 100% { transform: translateX(100%); } }
+.xm-count__lbl { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.xm-count__lbl i { font: 600 10px/1 var(--font-mono, monospace); letter-spacing: .22em; text-transform: uppercase; font-style: normal; }
+.xm-count__lbl b {
+  margin-top: 4px; font-family: var(--font-display, 'Archivo', sans-serif); font-style: italic; font-weight: 900; font-stretch: 112%;
+  text-transform: uppercase; letter-spacing: -.02em; font-size: clamp(1.15rem, 4.4vw, 1.9rem); line-height: .95;
+}
+.xm-count__cells { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 6px; }
+.xm-count__c {
+  display: flex; flex-direction: column; align-items: center; min-width: clamp(50px, 14vw, 72px); padding: 7px 6px 5px;
+  background: #0a0a0b; color: #f3f3f0; box-shadow: 0 3px 0 rgba(0, 0, 0, .35);
+}
+.xm-count__c b { font: 600 clamp(1.4rem, 6vw, 2.3rem)/1 var(--font-mono, monospace); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.xm-count__c small { margin-top: 5px; font: 500 9px/1 var(--font-mono, monospace); letter-spacing: .18em; text-transform: uppercase; color: #ff6a2b; }
+.xm-count__cells > em { align-self: center; padding-bottom: 14px; font: 700 1.5rem/1 var(--font-mono, monospace); font-style: normal; animation: xmCountBlink 1s steps(2, start) infinite; }
+.xm-count__c--s b { animation: xmCountPulse 1s ease-out infinite; }
+@keyframes xmCountBlink { 50% { opacity: .25; } }
+@keyframes xmCountPulse { 0% { transform: scale(1.12); color: #ffd24a; } 60%, 100% { transform: scale(1); color: #f3f3f0; } }
+.xm-count__done { display: none; position: relative; z-index: 1; font-family: var(--font-display, 'Archivo', sans-serif); font-style: italic; font-weight: 900; text-transform: uppercase; font-size: clamp(1.1rem, 4.5vw, 1.8rem); }
+.xm-count.is-done .xm-count__lbl, .xm-count.is-done .xm-count__cells { display: none; }
+.xm-count.is-done .xm-count__done { display: block; }
+
+/* ---------- Guirnaldas en las dos esquinas de arriba de las fotos ---------- */
+.xm-corner {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background-image: var(--xm-corner-l), var(--xm-corner-r); background-repeat: no-repeat; background-position: left top, right top;
+  background-size: clamp(64px, 34%, 150px) auto, clamp(64px, 34%, 150px) auto;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); animation: xmCornerTw 2.6s ease-in-out infinite;
+}
+@keyframes xmCornerTw {
+  0%, 100% { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)) brightness(1); }
+  50% { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .45)) brightness(1.3) saturate(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-count, .xm-count::after, .xm-count__cells > em, .xm-count__c--s b, .xm-corner { animation: none; }
+}
