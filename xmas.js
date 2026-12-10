@@ -138,7 +138,18 @@
     return svgWrap(out);
   }
 
-  var tiles = { pino: uri(tilePino()), a: uri(tileLuces(0)), b: uri(tileLuces(1)) };
+  function tileHilo() {                                       // hilo corto de luces para debajo del header
+    var out = '<defs><radialGradient id="gh"><stop offset="0" stop-color="#ffc878" stop-opacity=".65"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs>' +
+      '<path d="M0 3Q60 24 120 3" fill="none" stroke="#1c1c1e" stroke-width="1.6"/>';
+    [.17, .5, .83].forEach(function (t) {
+      var u = 1 - t, x = f(2 * u * t * 60 + t * t * 120), y = f(u * u * 3 + 2 * u * t * 24 + t * t * 3);
+      out += '<circle cx="' + x + '" cy="' + (y + 5) + '" r="7" fill="url(#gh)"/><path d="M' + x + ' ' + y + 'V' + (y + 2.5) + '" stroke="#1c1c1e" stroke-width="1.2"/><ellipse cx="' + x + '" cy="' + (y + 5) + '" rx="1.9" ry="2.6" fill="#ffe6b8"/>';
+    });
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="30" viewBox="0 0 120 30">' + out + '</svg>';
+  }
+
+  var tiles = { pino: uri(tilePino()), a: uri(tileLuces(0)), b: uri(tileLuces(1)), hilo: uri(tileHilo()) };
+  root.style.setProperty('--xm-hilo', tiles.hilo);
   root.style.setProperty('--xm-pino', tiles.pino);
   root.style.setProperty('--xm-luz-a', tiles.a);
   root.style.setProperty('--xm-luz-b', tiles.b);
@@ -160,6 +171,33 @@
     W.addEventListener('resize', fijarTop, { passive: true });
     W.addEventListener('load', fijarTop);
     if (hdr && W.ResizeObserver) new ResizeObserver(fijarTop).observe(hdr);
+
+    /* ============ CINTA "SE VIENE LA NAVIDAD" (debajo de la portada, solo home) ============ */
+    function mensajes() {
+      var n = new Date(), y = n.getFullYear();
+      var dias = Math.ceil((new Date(y, 11, 25) - new Date(y, n.getMonth(), n.getDate())) / 864e5);
+      var head = dias > 1 ? 'Faltan ' + dias + ' días para Navidad' : dias === 1 ? 'Mañana es Navidad' : dias === 0 ? 'Feliz Navidad' : 'Felices fiestas';
+      return [['Felices fiestas', 0], [head, 1], ['Esta Navidad regalá BLACKSHOUT', 0], ['Premium streetwear', 0]];
+    }
+    function bandHtml() {
+      var g = '<div class="xm-band__group">' + mensajes().map(function (m) {
+        return '<span' + (m[1] ? ' class="xm-hot"' : '') + '>' + m[0] + '</span><span class="xm-dot">✻</span>';
+      }).join('') + '</div>';
+      return '<div class="xm-band__track">' + g + g + g + g + '</div>';
+    }
+    var app = D.getElementById('app'), pend = 0;
+    function poner() {
+      pend = 0;
+      var hero = app && app.querySelector('.hero');
+      if (!hero || app.querySelector('.xm-band')) return;
+      var b = D.createElement('div');
+      b.className = 'xm-band'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = bandHtml();
+      hero.insertAdjacentElement('afterend', b);
+    }
+    if (app) {
+      poner();
+      if (W.MutationObserver) new MutationObserver(function () { if (!pend) pend = W.requestAnimationFrame(poner); }).observe(app, { childList: true, subtree: true });
+    }
 
     if (REDUCE) return;                                       // sin nieve ni destellos si el usuario pidió menos movimiento
 
@@ -219,11 +257,13 @@
       if (first || flakes.length === 0) populate();
     }
 
-    function visibleState() {                                  // devuelve opacidad 0..1 y z-index según dónde está el usuario
-      if (root.classList.contains('bsi-on')) return 1;         // bienvenida con el logo 3D
-      if (!root.classList.contains('is-home')) return 0;       // solo en la home
-      var y = W.pageYOffset || 0, o = 1 - (y - h * .3) / (h * .55);   // se desvanece al bajar de la portada
-      return o < 0 ? 0 : o > 1 ? 1 : o;
+    var BASE = .42;                                            // nieve de fondo en el resto de la web: más rala y suave
+    var hero = 1;                                              // 1 = portada completa, 0 = ya bajó
+    function visibleState() {
+      if (root.classList.contains('bsi-on')) { hero = 1; return 1; }   // bienvenida con el logo 3D
+      var y = W.pageYOffset || 0;
+      hero = root.classList.contains('is-home') ? Math.max(0, Math.min(1, 1 - (y - h * .3) / (h * .55))) : 0;
+      return BASE + (1 - BASE) * hero;
     }
 
     function spark(s, al) {
@@ -256,7 +296,7 @@
         p.x += (Math.sin(t * p.fr + p.ph) * p.am * .6 + wind * (p.k + 1) * .35) * dt;
         if (p.y > h + 20) { flakes[i] = p = newFlake(true); sp = sprites[p.k]; }
         if (p.x < -20) p.x = w + 10; else if (p.x > w + 20) p.x = -10;
-        ctx.globalAlpha = p.a;
+        ctx.globalAlpha = (i & 1) ? p.a * hero : p.a;          // fuera de la portada se dibuja solo la mitad de los copos
         var s = sp.s * p.sc;
         ctx.drawImage(sp.c, p.x - s / 2, p.y - s / 2, s, s);
       }

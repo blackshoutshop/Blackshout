@@ -36,6 +36,66 @@ html.xm-on .footer::after {
   opacity: .92;
 }
 
+/* ======================================================================
+ * V2: más ambiente navideño en el resto de la web
+ * ====================================================================== */
+html.xm-on { --xm-cap: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2216%22 viewBox=%220 0 120 16%22%3E%3Cpath d=%22M0 0H120V7C112 7 110 14 103 14C96 14 95 8 88 8C80 8 78 15 70 15C62 15 62 9 54 9C46 9 44 13 36 13C28 13 27 7 20 7C12 7 9 12 0 7Z%22 fill=%22%23b7c3d6%22 opacity=%22.55%22 transform=%22translate(0 1.5)%22/%3E%3Cpath d=%22M0 0H120V6C112 6 110 12 103 12C96 12 95 7 88 7C80 7 78 13 70 13C62 13 62 8 54 8C46 8 44 11 36 11C28 11 27 6 20 6C12 6 9 10 0 6Z%22 fill=%22%23fbfcff%22/%3E%3C/svg%3E"); --xm-drift: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%2234%22 viewBox=%220 0 400 34%22%3E%3Cpath d=%22M0 0H400V12C380 12 372 24 350 24C330 24 322 10 300 10C276 10 270 28 244 28C222 28 214 12 190 12C168 12 160 26 136 26C112 26 104 9 80 9C58 9 46 22 26 22C14 22 6 14 0 12Z%22 fill=%22%23aebbd0%22 opacity=%22.45%22 transform=%22translate(0 3)%22/%3E%3Cpath d=%22M0 0H400V12C380 12 372 24 350 24C330 24 322 10 300 10C276 10 270 28 244 28C222 28 214 12 190 12C168 12 160 26 136 26C112 26 104 9 80 9C58 9 46 22 26 22C14 22 6 14 0 12Z%22 fill=%22%23f6f8fc%22 opacity=%22.96%22/%3E%3C/svg%3E"); --xm-gift: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22150%22 height=%22150%22 viewBox=%220 0 150 150%22%3E%3Cdefs%3E%3ClinearGradient id=%22r%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%238a2038%22/%3E%3Cstop offset=%221%22 stop-color=%22%234a0c1a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M0 66L66 0H112L0 112Z%22 fill=%22url(%23r)%22/%3E%3Cpath d=%22M0 66L66 0%22 stroke=%22%23b3405a%22 stroke-width=%221.2%22 opacity=%22.8%22 fill=%22none%22/%3E%3Cpath d=%22M0 112L112 0%22 stroke=%22%232a050d%22 stroke-width=%221.2%22 opacity=%22.7%22 fill=%22none%22/%3E%3Cg transform=%22translate(46 46) rotate(-45) scale(1.55)%22%3E%3Cpath d=%22M0 0C-24 -20 -34 -2 -26 8C-20 16 -6 8 0 0Z%22 fill=%22%238a2038%22/%3E%3Cpath d=%22M0 0C24 -20 34 -2 26 8C20 16 6 8 0 0Z%22 fill=%22%238a2038%22/%3E%3Cpath d=%22M0 0C-16 -9 -24 0 -19 5C-14 9 -5 4 0 0Z%22 fill=%22%234a0c1a%22/%3E%3Cpath d=%22M0 0C16 -9 24 0 19 5C14 9 5 4 0 0Z%22 fill=%22%234a0c1a%22/%3E%3Cpath d=%22M-24 -10C-18 -14 -10 -9 -6 -3%22 stroke=%22%23c4566e%22 stroke-width=%221%22 fill=%22none%22 opacity=%22.7%22/%3E%3Cpath d=%22M0 2L-9 26L-1 20ZM0 2L9 26L1 20Z%22 fill=%22%235e1224%22/%3E%3Ccircle r=%225.2%22 fill=%22%23b3405a%22/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* Nieve acumulada sobre las fotos de producto (usa ::before: el ::after de las fotos ya lo usan las marcas de registro) */
+html.xm-on .card__media::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 18px; pointer-events: none;
+  background: var(--xm-cap) repeat-x 0 0 / 135px 100%;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25));
+}
+
+/* Guirnalda de pino sobre el título de cada sección */
+html.xm-on .sec-head { position: relative; }
+html.xm-on .sec-head::before, html.xm-on .sec-head::after {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(-1 * clamp(46px, 5.6vw, 78px)); height: clamp(40px, 5vw, 70px);
+  pointer-events: none; background-repeat: repeat-x; background-position: 0 0; background-size: auto 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+html.xm-on .sec-head::before { background-image: var(--xm-luz-a), var(--xm-pino); }
+html.xm-on .sec-head::after { background-image: var(--xm-luz-b); animation: xmTw 3.4s ease-in-out -1.2s infinite; }
+html.xm-on .sec:nth-of-type(even) .sec-head::before, html.xm-on .sec:nth-of-type(even) .sec-head::after { background-position: 240px 0; }
+
+/* Banco de nieve al borde de la sección "About" y moño de regalo en su foto */
+html.xm-on .manifesto::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: clamp(20px, 2.8vw, 38px); pointer-events: none;
+  background: var(--xm-drift) repeat-x 0 0 / auto 100%;
+}
+html.xm-on .manifesto__fig::before {
+  content: ""; position: absolute; left: 0; top: 0; z-index: 4; width: clamp(92px, 11vw, 136px); aspect-ratio: 1; pointer-events: none;
+  background: var(--xm-gift) no-repeat 0 0 / 100% 100%;
+  filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, .45));
+}
+
+/* Hilo de luces debajo del header (en la home aparece al bajar, cuando el header se vuelve sólido) */
+html.xm-on:not(.is-home) .header::after, html.xm-on.is-home .header.is-solid::after {
+  content: ""; position: absolute; top: 100%; left: 0; right: 0; height: clamp(20px, 2.4vw, 28px); pointer-events: none;
+  background: var(--xm-hilo) repeat-x 0 0 / auto 100%; animation: xmTw 4.2s ease-in-out infinite;
+}
+html.xm-on .header.is-hidden::after { display: none !important; }
+
+/* Cinta bordó "se viene la Navidad" (la agrega xmas.js debajo de la portada) */
+.xm-band {
+  position: relative; overflow: hidden; background: linear-gradient(90deg, #2c0610, #4d0f1e 50%, #2c0610);
+  border-block: 1px solid rgba(255, 255, 255, .1); padding-block: clamp(11px, 1.4vw, 16px); color: #f3e4dd;
+}
+.xm-band::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100%; pointer-events: none; opacity: .55;
+  background: radial-gradient(ellipse at 50% 0, rgba(255, 190, 110, .18), transparent 70%);
+}
+.xm-band__track { display: flex; width: max-content; animation: xmBand 46s linear infinite; }
+.xm-band:hover .xm-band__track { animation-play-state: paused; }
+.xm-band__group { display: flex; align-items: center; flex: none; }
+.xm-band__group span { font: 500 12px/1 var(--font-mono, monospace); letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
+.xm-band__group span.xm-dot { margin-inline: clamp(18px, 3vw, 44px); letter-spacing: 0; font-size: 15px; color: #cfd2da; }
+.xm-band__group span.xm-hot { color: #ffd9a6; }
+@keyframes xmBand { to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) { .xm-band__track { animation: none; } .xm-band::after { display: none; } }
+
 /* ---------- Menos movimiento / sin JS de nieve ---------- */
 @media (prefers-reduced-motion: reduce) {
   .xm-g--a, .xm-g--b { animation: none; opacity: .85; }
